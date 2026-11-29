@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy · SmartFace</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: colonna centrale stretta (max 1080px), nav fissa in alto, sezioni separate da righe sottili, card in griglia fluida */
+  /* Tema unico scuro, preso dal nero di fondo del logo SmartFace */
+  :root {
+    --bg: #0a0a0a;
+    --surface: #131313;
+    --fg: #f4f4f4;
+    --muted: #8e8e8e;
+    --line: #262626;
+    --accent: #ffffff;
+    --accent-soft: #1d1d1d;
+    --logo-grey: #6f6f6f;
+    --font-logo: "Figtree", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    --nav-h: 64px;
+    --radius: 10px;
+    --max: 1080px;
+  }
+
+  /* ---------- Logo [SMART FACE] ---------- */
+  .logo {
+    position: relative; display: inline-flex; flex-direction: column;
+    font-family: var(--font-logo); font-weight: 800; line-height: .9;
+    letter-spacing: -0.01em; padding: .32em .5em .3em .62em;
+    text-decoration: none; color: var(--fg);
+  }
+  .logo::before, .logo::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: .3em;
+    border: .17em solid var(--fg);
+  }
+  .logo::before { left: 0; border-right: 0; }
+  .logo::after { right: 0; border-left: 0; }
+  .logo .l-face { color: var(--logo-grey); }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px); z-index: 60;
+    background: var(--bg);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---------- Navbar ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav-inner {
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-size: 1rem; }
+  .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    display: block; padding: 8px 14px; border-radius: 999px;
+    text-decoration: none; font-size: .95rem; font-weight: 500; color: var(--muted);
+    transition: color .15s ease, background .15s ease;
+  }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-links a.active { color: var(--fg); background: var(--accent-soft); }
+
+  .menu-btn {
+    display: none; width: 44px; height: 44px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--fg); border-radius: 10px; cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  .menu-btn svg { width: 20px; height: 20px; }
+
+  @media (max-width: 880px) {
+    .menu-btn { display: inline-flex; }
+    .nav-links {
+      position: absolute; top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      padding: 8px max(20px, env(safe-area-inset-right, 0px)) 16px max(20px, env(safe-area-inset-left, 0px));
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      transform: translateY(-8px); opacity: 0; pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .nav.open .nav-links { transform: none; opacity: 1; pointer-events: auto; }
+    .nav-links a { padding: 14px 12px; border-radius: 8px; font-size: 1.05rem; }
+  }
+
+  /* ---------- Sezioni ---------- */
+  main { padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
+  section { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
+  .section { padding-block: clamp(64px, 10vw, 112px); border-top: 1px solid var(--line); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 12px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.15; }
+  .lead { color: var(--muted); max-width: 60ch; margin: 16px 0 0; }
+
+  /* ---------- Chi siamo ---------- */
+  .about { padding-block: clamp(56px, 9vw, 104px); }
+  .about-grid {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 72px); align-items: start;
+  }
+  .about h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4.2rem); font-weight: 700; line-height: 1.05;
+  }
+  .about h1 em { font-style: normal; color: var(--muted); }
+  .about p { max-width: 58ch; }
+  .about-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .about-text p { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font: 600 .95rem var(--font-body);
+    text-decoration: none; cursor: pointer; border: 1px solid var(--fg);
+    background: var(--fg); color: var(--bg); transition: opacity .15s ease, background .15s ease;
+  }
+  .btn:hover { opacity: .85; }
+  .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+  .btn.ghost:hover { background: var(--accent-soft); opacity: 1; }
+
+  .profile {
+    /* riquadro grigio scuro, scritte chiare */
+    --bg: #3a3a3a; --surface: #3a3a3a; --fg: #f4f4f4; --muted: #c2c2c2;
+    --line: #4d4d4d; --accent-soft: #4a4a4a; --logo-grey: #6f6f6f;
+    color: var(--fg);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0;
+  }
+  .profile-logo {
+    /* logo come l'originale: fondo nero, SMART bianco, FACE grigio */
+    --bg: #0a0a0a; --fg: #f4f4f4; --line: #0a0a0a; --logo-grey: #6f6f6f;
+    display: grid; place-items: center; padding-block: 28px;
+    background: var(--bg); border-radius: 8px; border: 1px solid var(--line);
+  }
+  .profile-logo .logo { font-size: clamp(2.6rem, 7vw, 3.4rem); }
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .facts li {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 12px 0; border-top: 1px solid var(--line); font-size: .95rem;
+  }
+  .facts span:first-child { color: var(--muted); }
+  .facts span:last-child { text-align: right; font-weight: 500; }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .profile .chip { background: #0a0a0a; color: #f4f4f4; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3f9a6b; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--font-mono); font-size: .78rem;
+    padding: 5px 10px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--fg);
+  }
+
+  /* ---------- Progetti ---------- */
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px;
+    margin-bottom: 40px;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--muted); }
+  .thumb {
+    aspect-ratio: 16 / 10; max-width: 100%;
+    background-color: var(--accent-soft);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .thumb-img { display: block; overflow: hidden; }
+  .thumb-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s ease; }
+  .card:hover .thumb-img img { transform: scale(1.03); }
+
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
+  .card-meta {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-family: var(--font-mono); font-size: .75rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .card h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+  .card p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .card-foot { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-link {
+    margin-top: 6px; font-weight: 600; font-size: .93rem; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  }
+  .card-link .ext { width: .8em; height: .8em; flex-shrink: 0; }
+  .card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Come lavoriamo ---------- */
+  .steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+  }
+  .step {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  }
+  .step-n { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); letter-spacing: .06em; }
+  .step h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+  .step p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .step-tag {
+    margin-top: auto; align-self: flex-start;
+    font-family: var(--font-mono); font-size: .75rem;
+    padding: 5px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--fg);
+  }
+  .after {
+    margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  }
+  .after p { margin: 0; max-width: 62ch; color: var(--muted); }
+  .after strong { color: var(--fg); font-weight: 600; }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- FAQ ---------- */
+  .faq-wrap {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: clamp(32px, 6vw, 72px); align-items: start;
+  }
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 18px 0; font-weight: 600; font-size: 1.05rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; border: 1px solid var(--line);
+    font: 400 1.1rem var(--font-mono); color: var(--muted); transition: transform .2s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); color: var(--fg); }
+  .faq summary:hover { color: var(--fg); }
+  .faq details p { margin: 0 0 18px; color: var(--muted); max-width: 65ch; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- Contatti ---------- */
+  .contact-wrap { display: flex; flex-direction: column; gap: 40px; }
+  .group { border: 0; margin: 0; padding: 0; display: grid; gap: 18px; min-width: 0; }
+  .group + .group { padding-top: 26px; border-top: 1px solid var(--line); }
+  .group legend {
+    float: left; width: 100%; padding: 0; margin: 0;
+    font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 760px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+
+  form {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: clamp(20px, 4vw, 32px); display: grid; gap: 18px;
+  }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  label { font-size: .88rem; font-weight: 600; }
+  input, select, textarea {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--fg);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; transition: border-color .15s ease;
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea { min-height: 140px; resize: vertical; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .form-msg { margin: 0; font-size: .92rem; color: var(--muted); }
+  .form-msg.ok { color: #5fd08a; font-weight: 500; }
+  .form-msg.err { color: #f2a7a0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .btn:disabled { opacity: .6; cursor: progress; }
+  .wa {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+    padding: clamp(20px, 4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .wa p { margin: 0; max-width: 56ch; color: var(--muted); }
+  .wa strong { color: var(--fg); font-weight: 600; }
+  .wa-btn { background: #25d366; border-color: #25d366; color: #0a0a0a; }
+  .wa-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9rem; }
+  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .btn { flex: 1 1 auto; justify-content: center; }
+  }
+
+  /* ---------- Pagina legale ---------- */
+  .legal { padding-block: clamp(48px, 8vw, 96px); }
+  .legal-head { display: grid; gap: 12px; padding-bottom: 32px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .legal h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.1; }
+  .legal .updated { margin: 0; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+  .legal .intro { margin: 8px 0 0; color: var(--muted); max-width: 70ch; }
+  .legal section { padding-block: 32px; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--nav-h) + 16px); }
+  .legal section:last-of-type { border-bottom: 0; }
+  .legal h2 { font-size: clamp(1.3rem, 2.6vw, 1.6rem); font-weight: 700; line-height: 1.25; margin-bottom: 16px; }
+  .legal h3 { font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; margin: 20px 0 8px; }
+  .legal p, .legal li { max-width: 70ch; color: var(--muted); }
+  .legal p { margin: 0 0 12px; }
+  .legal ul { margin: 0 0 12px; padding-left: 1.2em; display: grid; gap: 6px; }
+  .legal strong { color: var(--fg); font-weight: 600; }
+  .legal a { text-underline-offset: 3px; }
+  .legal dl { margin: 0; display: grid; border-top: 1px solid var(--line); max-width: 70ch; }
+  .legal dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .legal dt { color: var(--muted); }
+  .legal dd { margin: 0; color: var(--fg); overflow-wrap: anywhere; }
+  @media (max-width: 560px) { .legal dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .ph { font-family: var(--font-mono); font-size: .85em; padding: 1px 6px; border: 1px dashed var(--muted); border-radius: 4px; color: var(--fg); }
+</style>
+</head>
+<body id="top">
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="./#chi-siamo" class="logo brand" aria-label="SmartFace, torna all'inizio"><span>SMART</span><span class="l-face">FACE</span></a>
+    <button class="menu-btn" id="menu-btn" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="./#chi-siamo">Home</a></li>
+      <li><a href="./#progetti">I nostri progetti</a></li>
+      <li><a href="./#metodo">Come lavoriamo</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+      <li><a href="./#contatti">Contatti</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <article class="legal">
+    <div class="wrap">
+      <header class="legal-head">
+        <p class="eyebrow">Note legali</p>
+        <h1>Informativa sul trattamento dei dati personali</h1>
+        <p class="updated">Ultimo aggiornamento: novembre 2026</p>
+        <p class="intro">Ai sensi dell'art. 13 del Regolamento (UE) 2016/679 ("GDPR") e del D.Lgs. 196/2003 (Codice in materia di protezione dei dati personali), <strong>SmartFace</strong> fornisce agli utenti del sito web <a href="https://sikert17.github.io/SmartFace/">https://sikert17.github.io/SmartFace/</a> le seguenti informazioni relative al trattamento dei dati personali.</p>
+      </header>
+
+      <section id="titolare">
+        <h2>1. Titolare del trattamento</h2>
+        <p>Il Titolare del trattamento dei dati è:</p>
+        <dl>
+          <div><dt>Denominazione / Nome e cognome</dt><dd><span class="ph">[INSERISCI NOME E COGNOME O RAGIONE SOCIALE]</span></dd></div>
+          <div><dt>Sede / Indirizzo</dt><dd><span class="ph">[INSERISCI INDIRIZZO COMPLETO, CITTÀ, CAP]</span></dd></div>
+          <div><dt>Partita IVA / Codice fiscale</dt><dd><span class="ph">[INSERISCI P.IVA O CODICE FISCALE]</span></dd></div>
+          <div><dt>Email di contatto per la privacy</dt><dd><span class="ph">[INSERISCI LA TUA EMAIL]</span></dd></div>
+        </dl>
+      </section>
+
+      <section id="dati">
+        <h2>2. Tipologia di dati raccolti e finalità del trattamento</h2>
+        <p>Il sito raccoglie e tratta le seguenti categorie di dati:</p>
+
+        <h3>a) Dati forniti volontariamente dall'utente (modulo di contatto e WhatsApp)</h3>
+        <p>Compilando il modulo di contatto presente sul sito o avviando una conversazione tramite il pulsante WhatsApp, l'utente fornisce volontariamente dati identificativi e di contatto (quali nome, cognome, indirizzo email, numero di telefono e il contenuto del messaggio).</p>
+        <ul>
+          <li><strong>Finalità:</strong> rispondere alle richieste di informazioni, elaborare preventivi e fissare eventuali consulenze conoscitive.</li>
+          <li><strong>Base giuridica:</strong> esecuzione di misure precontrattuali adottate su richiesta dell'interessato (art. 6, par. 1, lett. b del GDPR).</li>
+        </ul>
+
+        <h3>b) Dati tecnici di navigazione</h3>
+        <p>I sistemi informatici e le infrastrutture di hosting necessarie al funzionamento di questo sito acquisiscono, nel corso del loro normale esercizio, alcuni dati tecnici (es. indirizzo IP, tipo di browser, orario della richiesta) la cui trasmissione è implicita nell'uso dei protocolli di comunicazione Internet.</p>
+        <ul>
+          <li><strong>Finalità:</strong> garantire la sicurezza, la stabilità e la corretta visualizzazione del sito web.</li>
+          <li><strong>Base giuridica:</strong> legittimo interesse del Titolare alla sicurezza e al corretto funzionamento del sito (art. 6, par. 1, lett. f del GDPR).</li>
+        </ul>
+      </section>
+
+      <section id="destinatari">
+        <h2>3. Modalità di trattamento e soggetti destinatari (responsabili esterni)</h2>
+        <p>Il trattamento dei dati avviene mediante strumenti informatici e telematici con logiche strettamente correlate alle finalità indicate e nel rispetto delle misure di sicurezza previste dall'art. 32 del GDPR. I dati non vengono diffusi né ceduti a terzi per finalità commerciali o di marketing.</p>
+        <p>Per l'erogazione tecnica del sito e la gestione dei messaggi, il Titolare si avvale dei seguenti fornitori di servizi (nominati Responsabili del trattamento ai sensi dell'art. 28 GDPR o operanti secondo le rispettive informative):</p>
+        <ul>
+          <li><strong>GitHub Inc.</strong> (infrastruttura di hosting GitHub Pages per l'erogazione delle pagine web);</li>
+          <li><strong>Formspree Inc.</strong> (servizio tecnico di inoltro dei messaggi inviati tramite il modulo di contatto);</li>
+          <li><strong>WhatsApp Ireland Limited / Meta Platforms</strong> (qualora l'utente scelga volontariamente di avviare un contatto diretto tramite WhatsApp).</li>
+        </ul>
+        <p>Alcuni di questi fornitori hanno sede negli Stati Uniti: l'eventuale trasferimento dei dati verso paesi extra-UE avviene nel rispetto del Capo V del GDPR, sulla base delle decisioni di adeguatezza della Commissione Europea (EU-U.S. Data Privacy Framework) o mediante l'adozione di Clausole Contrattuali Tipo (SCC).</p>
+      </section>
+
+      <section id="conservazione">
+        <h2>4. Periodo di conservazione dei dati</h2>
+        <ul>
+          <li>I dati inviati tramite il modulo di contatto o WhatsApp sono conservati per il tempo strettamente necessario a gestire la richiesta e le eventuali fasi precontrattuali, e comunque non oltre <strong>12 mesi</strong> dall'ultimo contatto, salvo l'instaurazione di un rapporto contrattuale (nel qual caso si applicano i termini di conservazione fiscale e civilistica previsti dalla legge, pari a 10 anni).</li>
+          <li>I log tecnici di connessione generati dall'infrastruttura di hosting vengono conservati per i tempi tecnici strettamente necessari alla sicurezza informatica.</li>
+        </ul>
+      </section>
+
+      <section id="cookie">
+        <h2>5. Cookie e strumenti di tracciamento</h2>
+        <p>Questo sito <strong>non utilizza cookie di profilazione, cookie pubblicitari né strumenti di tracciamento di terze parti</strong> (come pixel pubblicitari o analytics invasivi). Il sito utilizza esclusivamente risorse tecniche necessarie al caricamento e alla visualizzazione delle pagine; pertanto, ai sensi delle Linee Guida del Garante Privacy italiano (10 giugno 2021), non è richiesta l'installazione di un banner di consenso ai cookie.</p>
+      </section>
+
+      <section id="diritti">
+        <h2>6. Diritti dell'interessato</h2>
+        <p>In qualità di interessato, l'utente può esercitare in qualsiasi momento i diritti previsti dagli artt. 15–22 del GDPR, tra cui:</p>
+        <ul>
+          <li>chiedere l'accesso ai propri dati personali e ottenerne copia (art. 15);</li>
+          <li>chiedere la rettifica di dati inesatti o l'integrazione di dati incompleti (art. 16);</li>
+          <li>chiedere la cancellazione dei dati ("diritto all'oblio", art. 17) o la limitazione del trattamento (art. 18);</li>
+          <li>opporsi al trattamento basato sul legittimo interesse (art. 21);</li>
+          <li>proporre reclamo all'Autorità di controllo competente (<strong>Garante per la Protezione dei Dati Personali</strong> – <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>).</li>
+        </ul>
+        <p>Per esercitare tali diritti è sufficiente inviare una comunicazione all'indirizzo email del Titolare indicato al <a href="#titolare">punto 1</a>.</p>
+      </section>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> SmartFace</span>
+      <span>P.IVA: [INSERISCI P.IVA]</span>
+      <a href="privacy.html" aria-current="page">Privacy Policy</a>
+    </div>
+    <a href="#top">Torna su ↑</a>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const menuBtn = document.getElementById('menu-btn');
+
+  // Menu mobile
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+  });
+
+  // Bordo della nav allo scroll
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

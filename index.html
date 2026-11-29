@@ -310,6 +310,9 @@
   .form-msg.err { color: #f2a7a0; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .btn:disabled { opacity: .6; cursor: progress; }
+  .consent { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: .92rem; color: var(--muted); cursor: pointer; }
+  .consent input { width: 18px; height: 18px; margin: 3px 0 0; padding: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
+  .consent a { color: var(--fg); text-underline-offset: 3px; }
   .wa {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
     padding: clamp(20px, 4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius);
@@ -567,6 +570,11 @@
           </div>
         </fieldset>
 
+        <label class="consent" for="privacy">
+          <input id="privacy" name="privacy" type="checkbox" value="Informativa letta e accettata" required>
+          <span>Ho letto e accetto l'<a href="privacy.html" target="_blank" rel="noopener">Informativa sulla Privacy</a> *</span>
+        </label>
+
         <div class="form-foot">
           <p class="form-msg" id="form-msg" aria-live="polite">I campi con * sono obbligatori.</p>
           <button type="submit" class="btn" id="submit-btn">Richiedi consulenza</button>
@@ -590,8 +598,7 @@
     <div class="foot-legal">
       <span>© <span id="year">2026</span> SmartFace</span>
       <span>P.IVA: [INSERISCI P.IVA]</span>
-      <!-- SEGNAPOSTO: sostituisci # con il link alla Privacy Policy -->
-      <a href="#">Privacy Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
     </div>
     <a href="#chi-siamo">Torna su ↑</a>
   </div>
@@ -639,6 +646,7 @@
     if (!nome || !mail || !tel || !testo) { show('Compila nome, email, telefono e messaggio.', 'err'); return; }
     if (!/^\+?[\d\s().-]{6,}$/.test(tel)) { show('Il numero di telefono non è valido. Usa solo cifre, spazi e il prefisso +39.', 'err'); form.telefono.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { show("L'indirizzo email non è valido. Controlla e riprova.", 'err'); mailInput.focus(); return; }
+    if (!form.privacy.checked) { show("Per inviare la richiesta accetta l'Informativa sulla Privacy.", 'err'); form.privacy.focus(); return; }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Invio in corso…';
