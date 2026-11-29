@@ -14,6 +14,6 @@ Apri `index.html` nel browser.
 2. In **Build and deployment** scegli **Deploy from a branch**, branch `main`, cartella `/ (root)`.
 3. Dopo un paio di minuti il sito è online su `https://<utente>.github.io/<repository>/`.
 
-## Da completare
+## Modulo contatti
 
-- Il modulo contatti non invia ancora i dati: va collegato a un servizio esterno (per esempio Formspree o Netlify Forms).
+Il modulo invia le richieste a Formspree; le email arrivano all'indirizzo impostato nel modulo su formspree.io.
