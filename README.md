@@ -17,4 +17,3 @@ Apri `index.html` nel browser.
 ## Da completare
 
 - Il modulo contatti non invia ancora i dati: va collegato a un servizio esterno (per esempio Formspree o Netlify Forms).
-- I progetti nella sezione "I miei progetti" sono segnaposto.
