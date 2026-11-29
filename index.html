@@ -204,7 +204,7 @@
   .filter:hover { color: var(--fg); }
   .filter[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
   .card {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; display: flex; flex-direction: column;
@@ -412,13 +412,7 @@
         <div>
           <p class="eyebrow">Lavori selezionati</p>
           <h2>I nostri progetti</h2>
-          <p class="lead">Una selezione di lavori recenti. Titoli e descrizioni sono segnaposto da sostituire con i tuoi casi studio.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filtra progetti">
-          <button class="filter" id="f-tutti" data-filter="tutti" aria-pressed="true">Tutti</button>
-          <button class="filter" id="f-web" data-filter="web" aria-pressed="false">Web</button>
-          <button class="filter" id="f-app" data-filter="app" aria-pressed="false">App</button>
-          <button class="filter" id="f-brand" data-filter="brand" aria-pressed="false">Brand</button>
+          <p class="lead">Una selezione di lavori recenti, pensati su misura per professionisti diversi.</p>
         </div>
       </div>
 
@@ -445,60 +439,6 @@
           </div>
         </article>
 
-        <article class="card" data-cat="app">
-          <div class="thumb t-split" data-label="390 × 844"></div>
-          <div class="card-body">
-            <div class="card-meta"><span>App mobile</span><span>2025</span></div>
-            <h3>Prenotazioni palestra</h3>
-            <p>Interfaccia per prenotare corsi in tre tocchi, con calendario settimanale e notifiche.</p>
-            <div class="card-foot"><span class="chip">React Native</span><span class="chip">Figma</span></div>
-            <a href="#progetti" class="card-link">Vedi il progetto →</a>
-          </div>
-        </article>
-
-        <article class="card" data-cat="brand">
-          <div class="thumb t-circle" data-label="logo · palette · font"></div>
-          <div class="card-body">
-            <div class="card-meta"><span>Identità visiva</span><span>2025</span></div>
-            <h3>Torrefazione di quartiere</h3>
-            <p>Logo, palette e linee guida per packaging, insegna e profili social.</p>
-            <div class="card-foot"><span class="chip">Branding</span><span class="chip">Illustrator</span></div>
-            <a href="#progetti" class="card-link">Vedi il progetto →</a>
-          </div>
-        </article>
-
-        <article class="card" data-cat="web">
-          <div class="thumb t-bars" data-label="dashboard"></div>
-          <div class="card-body">
-            <div class="card-meta"><span>Web app</span><span>2025</span></div>
-            <h3>Pannello ordini e-commerce</h3>
-            <p>Dashboard per gestire ordini e magazzino, progettata con il team operativo del cliente.</p>
-            <div class="card-foot"><span class="chip">React</span><span class="chip">TypeScript</span></div>
-            <a href="#progetti" class="card-link">Vedi il progetto →</a>
-          </div>
-        </article>
-
-        <article class="card" data-cat="app">
-          <div class="thumb t-dots" data-label="prototipo"></div>
-          <div class="card-body">
-            <div class="card-meta"><span>Prototipo</span><span>2024</span></div>
-            <h3>Diario delle abitudini</h3>
-            <p>Concept di app per tracciare abitudini quotidiane, testato con dodici utenti.</p>
-            <div class="card-foot"><span class="chip">UX research</span><span class="chip">Figma</span></div>
-            <a href="#progetti" class="card-link">Vedi il progetto →</a>
-          </div>
-        </article>
-
-        <article class="card" data-cat="brand">
-          <div class="thumb t-lines" data-label="A4 · 210 × 297 mm"></div>
-          <div class="card-body">
-            <div class="card-meta"><span>Editoria</span><span>2024</span></div>
-            <h3>Rivista di un festival</h3>
-            <p>Impaginazione del programma stampato e della versione digitale sfogliabile.</p>
-            <div class="card-foot"><span class="chip">InDesign</span><span class="chip">Tipografia</span></div>
-            <a href="#progetti" class="card-link">Vedi il progetto →</a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
