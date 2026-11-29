@@ -196,14 +196,6 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px;
     margin-bottom: 40px;
   }
-  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
-  .filter {
-    font: 500 .88rem var(--font-body); padding: 8px 14px; border-radius: 999px;
-    border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
-  }
-  .filter:hover { color: var(--fg); }
-  .filter[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
   .card {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -217,20 +209,9 @@
     border-bottom: 1px solid var(--line);
     position: relative;
   }
-  .thumb::after {
-    content: attr(data-label);
-    position: absolute; left: 14px; bottom: 12px;
-    font-family: var(--font-mono); font-size: .72rem; color: var(--muted);
-  }
-  .t-grid { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 24px 24px; }
   .thumb-img { display: block; overflow: hidden; }
   .thumb-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s ease; }
   .card:hover .thumb-img img { transform: scale(1.03); }
-  .t-lines { background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 14px); }
-  .t-dots { background-image: radial-gradient(var(--muted) 1px, transparent 1.5px); background-size: 18px 18px; }
-  .t-circle { background-image: radial-gradient(circle at 70% 40%, var(--surface) 0 22%, transparent 22.5%), radial-gradient(circle at 70% 40%, var(--line) 0 30%, transparent 30.5%); }
-  .t-bars { background-image: linear-gradient(90deg, var(--line) 0 18%, transparent 18% 26%, var(--line) 26% 40%, transparent 40% 48%, var(--line) 48% 78%, transparent 78%); background-size: 100% 16px; background-repeat: no-repeat; background-position: 14px 28px; }
-  .t-split { background-image: linear-gradient(90deg, transparent 50%, var(--line) 50% calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(var(--surface), var(--surface)); background-size: 100% 100%, 50% 100%; background-repeat: no-repeat; }
 
   .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
   .card-meta {
@@ -308,36 +289,20 @@
   }
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   @media (max-width: 760px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } }
-  .channels { list-style: none; padding: 0; margin: 32px 0 0; display: grid; }
-  .channels li {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 0; border-top: 1px solid var(--line);
-  }
-  .channels li:last-child { border-bottom: 1px solid var(--line); }
-  .channels .label { font-family: var(--font-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; }
-  .channels .value { font-weight: 500; overflow-wrap: anywhere; user-select: all; }
-  .channels a.value { text-decoration: none; user-select: auto; }
-  .channels a.value:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .copy {
-    flex-shrink: 0; font: 500 .82rem var(--font-body); padding: 7px 12px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer;
-  }
-  .copy:hover { background: var(--accent-soft); }
 
   form {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     padding: clamp(20px, 4vw, 32px); display: grid; gap: 18px;
   }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .field { display: grid; gap: 6px; min-width: 0; }
   label { font-size: .88rem; font-weight: 600; }
-  input, textarea {
+  input, select, textarea {
     width: 100%; font: inherit; font-size: 1rem; color: var(--fg);
     background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
     padding: 12px 14px; transition: border-color .15s ease;
   }
   input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
-  input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   textarea { min-height: 140px; resize: vertical; }
   .form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .form-msg { margin: 0; font-size: .92rem; color: var(--muted); }
@@ -345,15 +310,23 @@
   .form-msg.err { color: #f2a7a0; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .btn:disabled { opacity: .6; cursor: progress; }
+  .wa {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+    padding: clamp(20px, 4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .wa p { margin: 0; max-width: 56ch; color: var(--muted); }
+  .wa strong { color: var(--fg); font-weight: 600; }
+  .wa-btn { background: #25d366; border-color: #25d366; color: #0a0a0a; }
+  .wa-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
 
   footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9rem; }
   .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
   @media (max-width: 860px) {
     .about-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
-    .row { grid-template-columns: minmax(0, 1fr); }
     .btn { flex: 1 1 auto; justify-content: center; }
   }
 </style>
@@ -367,7 +340,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#chi-siamo" class="active">Chi siamo</a></li>
+      <li><a href="#chi-siamo" class="active">Home</a></li>
       <li><a href="#progetti">I nostri progetti</a></li>
       <li><a href="#metodo">Come lavoriamo</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -577,28 +550,16 @@
         </fieldset>
 
         <fieldset class="group">
-          <legend>Social</legend>
-          <div class="grid-3">
-            <div class="field">
-              <label for="linkedin">LinkedIn</label>
-              <input id="linkedin" name="linkedin" type="text" placeholder="linkedin.com/in/nome">
-            </div>
-            <div class="field">
-              <label for="instagram">Instagram</label>
-              <input id="instagram" name="instagram" type="text" placeholder="@nomeattivita">
-            </div>
-            <div class="field">
-              <label for="facebook">Facebook</label>
-              <input id="facebook" name="facebook" type="text" placeholder="facebook.com/nomeattivita">
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="group">
           <legend>Messaggio</legend>
           <div class="field">
-            <label for="oggetto">Oggetto *</label>
-            <input id="oggetto" name="oggetto" type="text" placeholder="Nuovo sito per la mia attività" required>
+            <label for="oggetto">Di cosa hai bisogno?</label>
+            <select id="oggetto" name="oggetto">
+              <option value="">Scegli un'opzione (facoltativo)</option>
+              <option>Nuovo sito web</option>
+              <option>Restyling sito esistente</option>
+              <option>Sito con prenotazioni / e-commerce</option>
+              <option>Altro</option>
+            </select>
           </div>
           <div class="field">
             <label for="messaggio">Messaggio *</label>
@@ -611,13 +572,27 @@
           <button type="submit" class="btn" id="submit-btn">Richiedi consulenza</button>
         </div>
       </form>
+
+      <div class="wa">
+        <p><strong>Preferisci WhatsApp?</strong> Scrivici direttamente: ti rispondiamo dal telefono, senza compilare il modulo.</p>
+        <!-- SEGNAPOSTO: sostituisci 39XXXXXXXXXX con il numero WhatsApp (prefisso 39, senza + né spazi) -->
+        <a class="btn wa-btn" href="https://wa.me/39XXXXXXXXXX?text=Ciao%20SmartFace%2C%20vorrei%20informazioni%20per%20un%20sito%20web." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 1a4 4 0 0 1-2.4-2.4l1-1-1-2z" fill="currentColor"/></svg>
+          Scrivici su WhatsApp
+        </a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© <span id="year">2026</span> SmartFace</span>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> SmartFace</span>
+      <span>P.IVA: [INSERISCI P.IVA]</span>
+      <!-- SEGNAPOSTO: sostituisci # con il link alla Privacy Policy -->
+      <a href="#">Privacy Policy</a>
+    </div>
     <a href="#chi-siamo">Torna su ↑</a>
   </div>
 </footer>
@@ -651,28 +626,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Filtri progetti
-  const filters = document.querySelectorAll('.filter');
-  const cards = document.querySelectorAll('.card');
-  filters.forEach(btn => btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    filters.forEach(b => b.setAttribute('aria-pressed', b === btn));
-    cards.forEach(c => { c.hidden = f !== 'tutti' && c.dataset.cat !== f; });
-  }));
-
-  // Copia contatti
-  document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', () => {
-    const el = document.getElementById(btn.dataset.target);
-    const done = () => { btn.textContent = 'Copiato'; setTimeout(() => btn.textContent = 'Copia', 1600); };
-    const select = () => {
-      const r = document.createRange(); r.selectNodeContents(el);
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Selezionato';
-      setTimeout(() => btn.textContent = 'Copia', 1600);
-    };
-    try { navigator.clipboard.writeText(el.textContent).then(done, select); } catch { select(); }
-  }));
-
   // Form contatti: invio a Formspree via fetch
   const FORMSPREE_URL = 'https://formspree.io/f/mdeegvzr';
   const form = document.getElementById('contact-form');
@@ -682,8 +635,8 @@
   const show = (text, cls) => { msg.textContent = text; msg.className = 'form-msg' + (cls ? ' ' + cls : ''); };
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const nome = form.nome.value.trim(), mail = mailInput.value.trim(), tel = form.telefono.value.trim(), oggetto = form.oggetto.value.trim(), testo = form.messaggio.value.trim();
-    if (!nome || !mail || !tel || !oggetto || !testo) { show('Compila nome, email, telefono, oggetto e messaggio.', 'err'); return; }
+    const nome = form.nome.value.trim(), mail = mailInput.value.trim(), tel = form.telefono.value.trim(), testo = form.messaggio.value.trim();
+    if (!nome || !mail || !tel || !testo) { show('Compila nome, email, telefono e messaggio.', 'err'); return; }
     if (!/^\+?[\d\s().-]{6,}$/.test(tel)) { show('Il numero di telefono non è valido. Usa solo cifre, spazi e il prefisso +39.', 'err'); form.telefono.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { show("L'indirizzo email non è valido. Controlla e riprova.", 'err'); mailInput.focus(); return; }
 
