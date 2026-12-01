@@ -4,7 +4,8 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 
 ## Dati da fornire
 
-- [ ] **Numero WhatsApp** – il pulsante "Scrivici su WhatsApp" nella sezione Contattaci è nascosto finché non c'è il numero vero.
+- [x] **WhatsApp** – per ora non previsto: il pulsante resta nascosto nel codice. Se in futuro serve, inserire il numero.
+      Nota originale: – il pulsante "Scrivici su WhatsApp" nella sezione Contattaci è nascosto finché non c'è il numero vero.
       In `index.html`: sostituire `39XXXXXXXXXX` (prefisso 39, senza + né spazi) e togliere `hidden` da `<div class="wa" hidden>`.
 - [ ] **Partita IVA** – tolta dal footer e dalla Privacy Policy finché non è disponibile; da reinserire quando c'è.
 - [ ] **Logo in alta risoluzione o vettoriale (SVG)** – il logo sul sito è ricavato da un'immagine 1080×1080: va bene per il web, non per stampa o insegne.
@@ -31,7 +32,8 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 
 ## Privacy e note legali
 
-- [ ] **Caratteri della pagina Privacy** – `privacy.html` carica ancora i caratteri da Google Fonts, mentre la home li ospita sul sito.
+- [x] **Caratteri della pagina Privacy** – fatto: anche privacy.html usa i caratteri ospitati sul sito, nessuna richiesta a Google.
+      Nota originale: – `privacy.html` carica ancora i caratteri da Google Fonts, mentre la home li ospita sul sito.
       Allineare `privacy.html` alla home, così nessuna pagina contatta Google.
 - [ ] **Coerenza dell'informativa** – far verificare il testo della Privacy Policy da un consulente (servizi usati: GitHub Pages, Formspree, WhatsApp).
 - [ ] **Accordi con i clienti** – se SmartFace gestisce dati o pagamenti per conto dei clienti, valutare un accordo scritto da "responsabile del trattamento" (GDPR).
@@ -40,7 +42,8 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 
 - [x] **Telefono obbligatorio** – fatto, il campo è di nuovo obbligatorio.
       Nota originale: – nella versione dell'anteprima portata sul sito il campo Telefono è diventato facoltativo (prima era obbligatorio). Decidere quale tenere.
-- [ ] **Email di destinazione** – verificare su formspree.io (modulo `mdeegvzr` → Settings) l'indirizzo che riceve le richieste.
+- [x] **Modulo contatti** – verificato: le richieste arrivano tramite Formspree.
+      Nota originale: – verificare su formspree.io (modulo `mdeegvzr` → Settings) l'indirizzo che riceve le richieste.
 
 ## Già fatto (per riferimento)
 
