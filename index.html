@@ -6,7 +6,7 @@
 <title>SmartFace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   /* Layout: colonna centrale stretta (max 1080px), nav fissa in alto, sezioni separate da righe sottili, card in griglia fluida */
   /* Tema unico scuro, preso dal nero di fondo del logo SmartFace */
@@ -19,7 +19,6 @@
     --accent: #ffffff;
     --accent-soft: #1d1d1d;
     --logo-grey: #6f6f6f;
-    --font-logo: "Figtree", "Helvetica Neue", Arial, sans-serif;
     color-scheme: dark;
 
     --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -31,20 +30,9 @@
     --max: 1080px;
   }
 
-  /* ---------- Logo [SMART FACE] ---------- */
-  .logo {
-    position: relative; display: inline-flex; flex-direction: column;
-    font-family: var(--font-logo); font-weight: 800; line-height: .9;
-    letter-spacing: -0.01em; padding: .32em .5em .3em .62em;
-    text-decoration: none; color: var(--fg);
-  }
-  .logo::before, .logo::after {
-    content: ""; position: absolute; top: 0; bottom: 0; width: .3em;
-    border: .17em solid var(--fg);
-  }
-  .logo::before { left: 0; border-right: 0; }
-  .logo::after { right: 0; border-left: 0; }
-  .logo .l-face { color: var(--logo-grey); }
+  /* ---------- Logo SmartFace (immagine con sfondo trasparente) ---------- */
+  .logo { display: inline-flex; align-items: center; }
+  .logo img { display: block; width: auto; max-width: 100%; }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -92,7 +80,7 @@
     height: var(--nav-h);
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .brand { font-size: 1rem; }
+  .brand img { height: 40px; }
   .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .nav-links a {
     display: block; padding: 8px 14px; border-radius: 999px;
@@ -180,7 +168,7 @@
     display: grid; place-items: center; padding-block: 28px;
     background: var(--bg); border-radius: 8px; border: 1px solid var(--line);
   }
-  .profile-logo .logo { font-size: clamp(2.6rem, 7vw, 3.4rem); }
+  .profile-logo .logo img { height: clamp(96px, 16vw, 128px); }
   .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .facts li {
     display: flex; justify-content: space-between; gap: 16px;
@@ -354,7 +342,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="#chi-siamo" class="logo brand" aria-label="SmartFace, torna all'inizio"><span>SMART</span><span class="l-face">FACE</span></a>
+    <a href="#chi-siamo" class="logo brand" aria-label="SmartFace, torna all'inizio"><img src="assets/logo-smartface.png" alt="" width="753" height="375"></a>
     <button class="menu-btn" id="menu-btn" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav-links">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -388,7 +376,7 @@
       </div>
 
       <aside class="profile" aria-label="Profilo in breve">
-        <div class="profile-logo"><div class="logo" role="img" aria-label="Logo SmartFace"><span>SMART</span><span class="l-face">FACE</span></div></div>
+        <div class="profile-logo"><div class="logo"><img src="assets/logo-smartface.png" alt="Logo SmartFace" width="753" height="375"></div></div>
         <ul class="facts">
           <li><span>Stato</span><span class="status">Disponibile su appuntamento</span></li>
         </ul>
