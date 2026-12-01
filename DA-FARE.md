@@ -8,7 +8,8 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
       In `index.html`: sostituire `39XXXXXXXXXX` (prefisso 39, senza + né spazi) e togliere `hidden` da `<div class="wa" hidden>`.
 - [ ] **Partita IVA** – tolta dal footer e dalla Privacy Policy finché non è disponibile; da reinserire quando c'è.
 - [ ] **Logo in alta risoluzione o vettoriale (SVG)** – il logo sul sito è ricavato da un'immagine 1080×1080: va bene per il web, non per stampa o insegne.
-- [ ] **Tempi di realizzazione** – nelle FAQ i tempi sono "indicati nel preventivo"; se volete indicare un intervallo (es. "da 7 a 15 giorni"), fornirlo.
+- [x] **Tempi di realizzazione** – fatto: nelle FAQ "a partire da 5 giorni lavorativi".
+      Nota originale: – nelle FAQ i tempi sono "indicati nel preventivo"; se volete indicare un intervallo (es. "da 7 a 15 giorni"), fornirlo.
 - [ ] **IVA sui prezzi** – nelle FAQ il sito base "parte da 150,00 €": chiarire se il prezzo è IVA inclusa, esclusa o se non si applica, e scriverlo.
 
 ## Pubblicazione e dominio
@@ -21,7 +22,8 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 
 ## Progetti nel portfolio
 
-- [ ] **Link delle card** – Studio Cerasa e Aurelio Carollo puntano ad anteprime private su Claude, che i visitatori non possono aprire.
+- [x] **Link delle card** – fatto: Studio Cerasa → https://bit.ly/4jJwTA2, Aurelio Carollo → https://bit.ly/4jM0F7d.
+      Nota originale: – Studio Cerasa e Aurelio Carollo puntano ad anteprime private su Claude, che i visitatori non possono aprire.
       Soluzione: pubblicare i repository `studio-cerasa` e `Carollo-Coaching` con GitHub Pages e aggiornare i link delle card
       (oppure condividere le anteprime con "chiunque abbia il link").
 - [ ] **Etichette delle card** – entrambe dicono "Sito professionale"; valutare etichette più specifiche (es. "Sito per studio professionale", "Sito per coach").
@@ -35,7 +37,8 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 
 ## Modulo contatti
 
-- [ ] **Telefono obbligatorio o facoltativo?** – nella versione dell'anteprima portata sul sito il campo Telefono è diventato facoltativo (prima era obbligatorio). Decidere quale tenere.
+- [x] **Telefono obbligatorio** – fatto, il campo è di nuovo obbligatorio.
+      Nota originale: – nella versione dell'anteprima portata sul sito il campo Telefono è diventato facoltativo (prima era obbligatorio). Decidere quale tenere.
 - [ ] **Email di destinazione** – verificare su formspree.io (modulo `mdeegvzr` → Settings) l'indirizzo che riceve le richieste.
 
 ## Già fatto (per riferimento)

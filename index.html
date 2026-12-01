@@ -394,24 +394,24 @@
 
       <div class="cards" id="cards">
         <article class="card" data-cat="web">
-          <a class="thumb thumb-img" href="https://claude.ai/artifact/DtLgJfAbTqTnERabaAXucZ" target="_blank" rel="noopener" tabindex="-1"><img src="assets/studio-cerasa.jpg" alt="Home page del sito Studio Cerasa" width="960" height="600" loading="lazy"></a>
+          <a class="thumb thumb-img" href="https://bit.ly/4jJwTA2" target="_blank" rel="noopener" tabindex="-1"><img src="assets/studio-cerasa.jpg" alt="Home page del sito Studio Cerasa" width="960" height="600" loading="lazy"></a>
           <div class="card-body">
             <div class="card-meta"><span>Sito professionale</span><span>2026</span></div>
             <h3>Studio Cerasa · Commercialista</h3>
             <p>Sito per uno studio di commercialisti con elenco dei servizi, scadenzario fiscale che si aggiorna da solo e richiesta del primo colloquio.</p>
             <div class="card-foot"><span class="chip">Scadenzario</span><span class="chip">Appuntamenti</span><span class="chip">Responsive</span></div>
-            <a href="https://claude.ai/artifact/DtLgJfAbTqTnERabaAXucZ" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="https://bit.ly/4jJwTA2" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
 
         <article class="card" data-cat="web">
-          <a class="thumb thumb-img" href="https://claude.ai/artifact/EH1qvZkfX1Gdaunz4pg2nH" target="_blank" rel="noopener" tabindex="-1"><img src="assets/carollo-coaching.jpg" alt="Home page del sito Aurelio Carollo Coaching" width="960" height="600" loading="lazy"></a>
+          <a class="thumb thumb-img" href="https://bit.ly/4jM0F7d" target="_blank" rel="noopener" tabindex="-1"><img src="assets/carollo-coaching.jpg" alt="Home page del sito Aurelio Carollo Coaching" width="960" height="600" loading="lazy"></a>
           <div class="card-body">
             <div class="card-meta"><span>Sito professionale</span><span>2026</span></div>
             <h3>Aurelio Carollo · Coach</h3>
             <p>Sito per un life e business coach con la Ruota della vita interattiva, risultati dei percorsi, testimonianze e prenotazione della sessione conoscitiva.</p>
             <div class="card-foot"><span class="chip">Strumento interattivo</span><span class="chip">Prenotazioni</span><span class="chip">FAQ</span></div>
-            <a href="https://claude.ai/artifact/EH1qvZkfX1Gdaunz4pg2nH" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="https://bit.ly/4jM0F7d" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
 
@@ -492,7 +492,7 @@
         </details>
         <details>
           <summary>Quanto tempo serve per avere il sito online?</summary>
-          <p>I tempi dipendono dalla complessità del progetto e da quando riceviamo i materiali, come logo, foto e testi. Li trovi indicati nel preventivo, fase per fase.</p>
+          <p>Il tuo sito può essere online <strong>a partire da 5 giorni lavorativi</strong>. I tempi esatti dipendono dalla complessità del progetto e da quando riceviamo i materiali, come logo, foto e testi: li trovi indicati nel preventivo, fase per fase.</p>
         </details>
         <details>
           <summary>Il sito sarà mio?</summary>
@@ -546,8 +546,8 @@
               <input id="mail" name="email" type="email" placeholder="mario@esempio.it" autocomplete="email" required>
             </div>
             <div class="field">
-              <label for="telefono">Telefono <span style="color:var(--muted);font-weight:500">(facoltativo)</span></label>
-              <input id="telefono" name="telefono" type="tel" placeholder="+39 333 123 4567" autocomplete="tel">
+              <label for="telefono">Telefono *</label>
+              <input id="telefono" name="telefono" type="tel" placeholder="+39 333 123 4567" autocomplete="tel" required>
             </div>
           </div>
         </fieldset>
@@ -659,10 +659,10 @@
     e.preventDefault();
     const nome = form.nome.value.trim(), mail = mailInput.value.trim(), tel = form.telefono.value.trim(), testo = form.messaggio.value.trim();
     const bisogno = oggetto.value, dettaglio = dettaglioInput.value.trim();
-    const mancanti = [[!nome, 'nome'], [!mail, 'email'], [!bisogno, 'di cosa hai bisogno'], [bisogno === 'Altro' && !dettaglio, 'spiegaci meglio'], [!testo, 'messaggio']]
+    const mancanti = [[!nome, 'nome'], [!mail, 'email'], [!tel, 'telefono'], [!bisogno, 'di cosa hai bisogno'], [bisogno === 'Altro' && !dettaglio, 'spiegaci meglio'], [!testo, 'messaggio']]
       .filter(([vuoto]) => vuoto).map(([, campo]) => campo);
     if (mancanti.length) { show('Compila: ' + mancanti.join(', ') + '.', 'err'); return; }
-    if (tel && !/^\+?[\d\s().-]{6,}$/.test(tel)) { show('Il numero di telefono non è valido. Usa solo cifre, spazi e il prefisso +39.', 'err'); form.telefono.focus(); return; }
+    if (!/^\+?[\d\s().-]{6,}$/.test(tel)) { show('Il numero di telefono non è valido. Usa solo cifre, spazi e il prefisso +39.', 'err'); form.telefono.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { show("L'indirizzo email non è valido. Controlla e riprova.", 'err'); mailInput.focus(); return; }
     if (!form.privacy.checked) { show("Per inviare la richiesta accetta l'Informativa sulla Privacy.", 'err'); form.privacy.focus(); return; }
 
