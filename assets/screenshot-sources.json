@@ -6,7 +6,7 @@
       "artifact": "https://claude.ai/artifact/DtLgJfAbTqTnERabaAXucZ",
       "immagine": "assets/studio-cerasa.jpg",
       "sha256": {
-        "index.html": "c15a454e077bad8d294feb9f00b8dcab6e9c644f5330ff9621a1c4d77e550ce5"
+        "index.html": "98e4dd7b6ca9627460c73b5c2ddc0195dd874e19203e7a8b04c743602a5cb3ac"
       },
       "aggiornamento_automatico": true
     },
@@ -27,7 +27,8 @@
       "artifact": "https://claude.ai/artifact/EH1qvZkfX1Gdaunz4pg2nH",
       "immagine": "assets/carollo-coaching.jpg",
       "sha256": {
-        "index.html": "afa80af54b28bfc8032a2e1b8c48c37ec7b57733a3ac2a6f5cb53164072e3fbc"
+        "index.html": "fbc6e6eda6805577bfd15ce01b97c2c7a167d4b20d1ce0c8037cca39b4382bb8",
+        "img/aurelio-carollo.jpg": "42dc8a6136f2f32260285ccad0f69d3454dc3a2871df83242478a045bacd629f"
       },
       "aggiornamento_automatico": true
     }
