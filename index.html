@@ -1,13 +1,24 @@
-<!doctype html>
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SmartFace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<!doctype html><html lang="it"><head><meta charset=utf8>
+<title>SmartFace · Siti web su misura per attività commerciali</title>
+<meta name="description" content="SmartFace realizza siti web su misura per attività commerciali e professionisti, con prenotazioni, pagamenti, e-commerce e gestionali già collegati. Consulenza gratuita.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="SmartFace">
+<meta property="og:title" content="SmartFace · Siti web su misura per attività commerciali">
+<meta property="og:description" content="Siti web con prenotazioni, pagamenti e gestionali già collegati. Consulenza gratuita e senza impegno.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
+  /* Font ospitati sul sito (niente richieste a Google Fonts) */
+  @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; font-weight: 200 800; src: url(assets/fonts/bricolage-grotesque.woff2) format("woff2-variations"), url(assets/fonts/bricolage-grotesque.woff2) format("woff2"); }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-display: swap; font-weight: 400; src: url(assets/fonts/hanken-grotesk-400.woff2) format("woff2"); }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-display: swap; font-weight: 500; src: url(assets/fonts/hanken-grotesk-500.woff2) format("woff2"); }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-display: swap; font-weight: 600; src: url(assets/fonts/hanken-grotesk-600.woff2) format("woff2"); }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-display: swap; font-weight: 700; src: url(assets/fonts/hanken-grotesk-700.woff2) format("woff2"); }
   /* Layout: colonna centrale stretta (max 1080px), nav fissa in alto, sezioni separate da righe sottili, card in griglia fluida */
   /* Tema unico scuro, preso dal nero di fondo del logo SmartFace */
   :root {
@@ -23,7 +34,7 @@
 
     --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
     --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-mono: var(--font-body);
 
     --nav-h: 64px;
     --radius: 10px;
@@ -42,7 +53,6 @@
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
   body {
-    margin: 0;
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-body);
@@ -116,33 +126,29 @@
   section { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
   .section { padding-block: clamp(64px, 10vw, 112px); border-top: 1px solid var(--line); }
   .eyebrow {
-    font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted); margin: 0 0 12px;
+    font-family: var(--font-body); font-size: .92rem; font-weight: 600; letter-spacing: 0;
+    color: var(--muted); margin: 0 0 12px;
   }
   h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
   h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.15; }
   .lead { color: var(--muted); max-width: 60ch; margin: 16px 0 0; }
 
   /* ---------- Chi siamo ---------- */
-  .about { padding-block: clamp(56px, 9vw, 104px); }
+  .about { padding-block: clamp(40px, 6vw, 80px); }
   .about-grid {
-    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(32px, 6vw, 72px); align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 64px); align-items: center;
   }
   .about h1 {
-    font-size: clamp(2.4rem, 6.5vw, 4.2rem); font-weight: 700; line-height: 1.05;
+    font-size: clamp(2.2rem, 4.6vw, 3.3rem); font-weight: 700; line-height: 1.06;
   }
   .about h1 em { font-style: normal; color: var(--muted); }
   .about p { max-width: 58ch; }
   .about-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .about-text p { margin: 0; }
-  .hook { display: grid; gap: 8px; padding-block: 20px; border-block: 1px solid var(--line); }
-  .about-text .hook p { margin: 0; }
-  .hook-title {
-    font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.9rem);
-    line-height: 1.15; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance;
-  }
-  .hook strong { font-weight: 700; }
+  .slogan { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.25; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .hero-note { margin: 0; font-size: .92rem; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -153,36 +159,26 @@
   .btn:hover { opacity: .85; }
   .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
   .btn.ghost:hover { background: var(--accent-soft); opacity: 1; }
+  .btn.big { padding: 15px 24px; font-size: 1rem; }
 
-  .profile {
-    /* riquadro grigio scuro, scritte chiare */
-    --bg: #3a3a3a; --surface: #3a3a3a; --fg: #f4f4f4; --muted: #c2c2c2;
-    --line: #4d4d4d; --accent-soft: #4a4a4a; --logo-grey: #6f6f6f;
-    color: var(--fg);
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0;
+  /* Anteprima dei lavori: due finestre del browser sovrapposte */
+  .showcase { position: relative; min-width: 0; padding: 0 0 18% 0; }
+  .win {
+    background: #161616; border: 1px solid #2e2e2e; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02);
+    text-decoration: none; display: block; transition: transform .3s ease;
   }
-  .profile-logo {
-    /* logo come l'originale: fondo nero, SMART bianco, FACE grigio */
-    --bg: #0a0a0a; --fg: #f4f4f4; --line: #0a0a0a; --logo-grey: #6f6f6f;
-    display: grid; place-items: center; padding-block: 28px;
-    background: var(--bg); border-radius: 8px; border: 1px solid var(--line);
-  }
-  .profile-logo .logo img { height: clamp(96px, 16vw, 128px); }
-  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  .facts li {
-    display: flex; justify-content: space-between; gap: 16px;
-    padding: 12px 0; border-top: 1px solid var(--line); font-size: .95rem;
-  }
-  .facts span:first-child { color: var(--muted); }
-  .facts span:last-child { text-align: right; font-weight: 500; }
-  .status { display: inline-flex; align-items: center; gap: 8px; }
-  .profile .chip { background: #0a0a0a; color: #f4f4f4; }
-  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3f9a6b; }
-
+  .win-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #262626; }
+  .win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a3a; }
+  .win-bar span { margin-left: 10px; font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .win.back { width: 86%; margin-left: auto; opacity: .9; }
+  .win.front { position: absolute; left: 0; bottom: 0; width: 86%; }
+  .showcase:hover .win.front { transform: translateY(-4px); }
+  .showcase figcaption { margin-top: 14px; font-size: .88rem; color: var(--muted); }
   .skills { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
-    font-family: var(--font-mono); font-size: .78rem;
+    font-family: var(--font-body); font-size: .85rem; font-weight: 500;
     padding: 5px 10px; border-radius: 6px;
     background: var(--accent-soft); color: var(--fg);
   }
@@ -212,8 +208,7 @@
   .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
   .card-meta {
     display: flex; justify-content: space-between; gap: 12px;
-    font-family: var(--font-mono); font-size: .75rem; color: var(--muted);
-    text-transform: uppercase; letter-spacing: .06em;
+    font-family: var(--font-body); font-size: .85rem; color: var(--muted);
   }
   .card h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
   .card p { margin: 0; color: var(--muted); font-size: .97rem; }
@@ -228,18 +223,18 @@
   /* ---------- Come lavoriamo ---------- */
   .steps {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px;
   }
   .step {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    border-top: 2px solid var(--fg);
+    padding: 18px 4px 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0;
   }
-  .step-n { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); letter-spacing: .06em; }
+  .step-n { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--logo-grey); }
   .step h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
   .step p { margin: 0; color: var(--muted); font-size: .97rem; }
   .step-tag {
     margin-top: auto; align-self: flex-start;
-    font-family: var(--font-mono); font-size: .75rem;
+    font-family: var(--font-body); font-size: .85rem; font-weight: 500;
     padding: 5px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--fg);
   }
   .after {
@@ -280,8 +275,7 @@
   .group + .group { padding-top: 26px; border-top: 1px solid var(--line); }
   .group legend {
     float: left; width: 100%; padding: 0; margin: 0;
-    font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted);
+    font-family: var(--font-body); font-size: .92rem; font-weight: 600; color: var(--muted);
   }
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   @media (max-width: 760px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } }
@@ -337,8 +331,6 @@
     .btn { flex: 1 1 auto; justify-content: center; }
   }
 </style>
-</head>
-<body>
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
@@ -361,30 +353,30 @@
   <section id="chi-siamo" class="about">
     <div class="wrap about-grid">
       <div class="about-text">
-        <p class="eyebrow">SmartFace · Siti web per attività commerciali</p>
-        <h1>Siti web che lavorano <em>per la tua attività.</em></h1>
-        <p>SmartFace crea il sito web su misura per te e la tua attività commerciale, integrando tutti gli strumenti necessari per semplificare il tuo lavoro e farti trovare dai potenziali clienti.</p>
-        <div class="hook">
-          <p class="hook-title">Se non ti trovano non esisti!</p>
-          <p>Nell'era digitale <strong>il passaparola non basta più</strong>: le persone cercano prodotti e servizi sul web e, se non sei visibile, non sei nemmeno un'opzione. SmartFace ti permette di creare una <strong>vetrina digitale</strong> per la tua attività, con tutte le funzioni adatte al tuo business, per renderti <strong>visibile, competitivo e semplificare il tuo lavoro.</strong></p>
-        </div>
-        <p>Attraverso una consulenza con i nostri developer potrai personalizzare ogni aspetto e funzione del tuo sito, il tuo biglietto da visita nel mondo digitale.</p>
+        <p class="eyebrow">Siti web per attività commerciali e professionisti</p>
+        <h1>Il sito della tua attività, <em>con prenotazioni e pagamenti già collegati.</em></h1>
+        <p>Progettiamo il tuo sito su misura e lo colleghiamo agli strumenti che usi ogni giorno, così i clienti ti trovano su Google e prenotano, comprano o ti scrivono senza telefonarti.</p>
+        <p class="slogan">Se non ti trovano, non esisti.</p>
         <div class="actions">
-          <a href="#progetti" class="btn">Guarda i progetti</a>
-          <a href="#contatti" class="btn btn-consulenza">Prenota una consulenza</a>
+          <a href="#contatti" class="btn big">Prenota una consulenza gratuita</a>
+          <a href="#progetti" class="btn ghost big">Guarda i progetti</a>
+        </div>
+        <div class="hero-chips" aria-label="Cosa possiamo collegare al tuo sito">
+          <span class="chip">Prenotazioni</span><span class="chip">Calendari</span><span class="chip">E-commerce</span>
+          <span class="chip">Pagamenti</span><span class="chip">Gestionali</span>
         </div>
       </div>
 
-      <aside class="profile" aria-label="Profilo in breve">
-        <div class="profile-logo"><div class="logo"><img src="assets/logo-smartface.png" alt="Logo SmartFace" width="753" height="375"></div></div>
-        <ul class="facts">
-          <li><span>Stato</span><span class="status">Disponibile su appuntamento</span></li>
-        </ul>
-        <div class="skills" aria-label="Servizi">
-          <span class="chip">Appuntamenti</span><span class="chip">Prenotazioni</span><span class="chip">E-commerce</span>
-          <span class="chip">Pagamenti</span><span class="chip">Gestionali</span><span class="chip">Calendari</span>
-        </div>
-      </aside>
+      <figure class="showcase" aria-label="Anteprima di due siti realizzati da SmartFace">
+        <a class="win back" href="#progetti" tabindex="-1">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Aurelio Carollo · Coach</span></div>
+          <img src="assets/carollo-coaching.jpg" alt="Home page del sito Aurelio Carollo Coaching" width="960" height="600">
+        </a>
+        <a class="win front" href="#progetti" tabindex="-1">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Studio Cerasa · Commercialista</span></div>
+          <img src="assets/studio-cerasa.jpg" alt="Home page del sito Studio Cerasa" width="960" height="600">
+        </a>
+      </figure>
     </div>
   </section>
 
@@ -489,7 +481,7 @@
       <div>
         <p class="eyebrow">Domande frequenti</p>
         <h2>Prima di iniziare</h2>
-        <p class="lead">Le domande che ci fanno più spesso. Se non trovi la tua risposta, scrivici pure nel modulo qui sotto: saremo felici di risolvere ogni tuo dubbio!</p>
+        <p class="lead">Le domande che ci fanno più spesso. Se non trovi la tua risposta, scrivici dal modulo qui sotto.</p>
       </div>
 
       <div class="faq">
@@ -553,8 +545,8 @@
               <input id="mail" name="email" type="email" placeholder="mario@esempio.it" autocomplete="email" required>
             </div>
             <div class="field">
-              <label for="telefono">Telefono *</label>
-              <input id="telefono" name="telefono" type="tel" placeholder="+39 333 123 4567" autocomplete="tel" required>
+              <label for="telefono">Telefono <span style="color:var(--muted);font-weight:500">(facoltativo)</span></label>
+              <input id="telefono" name="telefono" type="tel" placeholder="+39 333 123 4567" autocomplete="tel">
             </div>
           </div>
         </fieldset>
@@ -591,7 +583,7 @@
         </div>
       </form>
 
-      <div class="wa">
+      <div class="wa" hidden><!-- NASCOSTO finché non c'è il numero WhatsApp vero: togli "hidden" dopo averlo inserito -->
         <p><strong>Preferisci WhatsApp?</strong> Scrivici direttamente: ti rispondiamo dal telefono, senza compilare il modulo.</p>
         <!-- SEGNAPOSTO: sostituisci 39XXXXXXXXXX con il numero WhatsApp (prefisso 39, senza + né spazi) -->
         <a class="btn wa-btn" href="https://wa.me/39XXXXXXXXXX?text=Ciao%20SmartFace%2C%20vorrei%20informazioni%20per%20un%20sito%20web." target="_blank" rel="noopener">
@@ -666,10 +658,10 @@
     e.preventDefault();
     const nome = form.nome.value.trim(), mail = mailInput.value.trim(), tel = form.telefono.value.trim(), testo = form.messaggio.value.trim();
     const bisogno = oggetto.value, dettaglio = dettaglioInput.value.trim();
-    const mancanti = [[!nome, 'nome'], [!mail, 'email'], [!tel, 'telefono'], [!bisogno, 'di cosa hai bisogno'], [bisogno === 'Altro' && !dettaglio, 'spiegaci meglio'], [!testo, 'messaggio']]
+    const mancanti = [[!nome, 'nome'], [!mail, 'email'], [!bisogno, 'di cosa hai bisogno'], [bisogno === 'Altro' && !dettaglio, 'spiegaci meglio'], [!testo, 'messaggio']]
       .filter(([vuoto]) => vuoto).map(([, campo]) => campo);
     if (mancanti.length) { show('Compila: ' + mancanti.join(', ') + '.', 'err'); return; }
-    if (!/^\+?[\d\s().-]{6,}$/.test(tel)) { show('Il numero di telefono non è valido. Usa solo cifre, spazi e il prefisso +39.', 'err'); form.telefono.focus(); return; }
+    if (tel && !/^\+?[\d\s().-]{6,}$/.test(tel)) { show('Il numero di telefono non è valido. Usa solo cifre, spazi e il prefisso +39.', 'err'); form.telefono.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { show("L'indirizzo email non è valido. Controlla e riprova.", 'err'); mailInput.focus(); return; }
     if (!form.privacy.checked) { show("Per inviare la richiesta accetta l'Informativa sulla Privacy.", 'err'); form.privacy.focus(); return; }
 
@@ -697,5 +689,5 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-</body>
-</html>
+
+</body></html>
