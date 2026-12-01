@@ -47,6 +47,7 @@
   .logo .l-face { color: var(--logo-grey); }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -308,6 +309,14 @@
     background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
     padding: 12px 14px; transition: border-color .15s ease;
   }
+  select {
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238e8e8e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px;
+  }
+  select:invalid { color: var(--muted); }
+  select option { color: var(--fg); background: var(--surface); }
   input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   textarea { min-height: 140px; resize: vertical; }
@@ -566,14 +575,17 @@
         <fieldset class="group">
           <legend>Messaggio</legend>
           <div class="field">
-            <label for="oggetto">Di cosa hai bisogno?</label>
-            <select id="oggetto" name="oggetto">
-              <option value="">Scegli un'opzione (facoltativo)</option>
+            <label for="oggetto">Di cosa hai bisogno? *</label>
+            <select id="oggetto" name="oggetto" required>
+              <option value="" disabled selected>Scegli un'opzione</option>
               <option>Nuovo sito web</option>
               <option>Restyling sito esistente</option>
-              <option>Sito con prenotazioni / e-commerce</option>
               <option>Altro</option>
             </select>
+          </div>
+          <div class="field" id="altro-field" hidden>
+            <label for="dettaglio">Spiegaci meglio *</label>
+            <input id="dettaglio" name="dettaglio" type="text" placeholder="Ad esempio: un logo, un negozio online, un'app…" disabled>
           </div>
           <div class="field">
             <label for="messaggio">Messaggio *</label>
@@ -650,10 +662,26 @@
   const submitBtn = document.getElementById('submit-btn');
   const mailInput = document.getElementById('mail');
   const show = (text, cls) => { msg.textContent = text; msg.className = 'form-msg' + (cls ? ' ' + cls : ''); };
+  // Campo "Spiegaci meglio" visibile e obbligatorio solo con "Altro"
+  const oggetto = document.getElementById('oggetto');
+  const altroField = document.getElementById('altro-field');
+  const dettaglioInput = document.getElementById('dettaglio');
+  function toggleAltro() {
+    const altro = oggetto.value === 'Altro';
+    altroField.hidden = !altro;
+    dettaglioInput.disabled = !altro;
+    dettaglioInput.required = altro;
+    if (altro) dettaglioInput.focus();
+  }
+  oggetto.addEventListener('change', toggleAltro);
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const nome = form.nome.value.trim(), mail = mailInput.value.trim(), tel = form.telefono.value.trim(), testo = form.messaggio.value.trim();
-    if (!nome || !mail || !tel || !testo) { show('Compila nome, email, telefono e messaggio.', 'err'); return; }
+    const bisogno = oggetto.value, dettaglio = dettaglioInput.value.trim();
+    const mancanti = [[!nome, 'nome'], [!mail, 'email'], [!tel, 'telefono'], [!bisogno, 'di cosa hai bisogno'], [bisogno === 'Altro' && !dettaglio, 'spiegaci meglio'], [!testo, 'messaggio']]
+      .filter(([vuoto]) => vuoto).map(([, campo]) => campo);
+    if (mancanti.length) { show('Compila: ' + mancanti.join(', ') + '.', 'err'); return; }
     if (!/^\+?[\d\s().-]{6,}$/.test(tel)) { show('Il numero di telefono non è valido. Usa solo cifre, spazi e il prefisso +39.', 'err'); form.telefono.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { show("L'indirizzo email non è valido. Controlla e riprova.", 'err'); mailInput.focus(); return; }
     if (!form.privacy.checked) { show("Per inviare la richiesta accetta l'Informativa sulla Privacy.", 'err'); form.privacy.focus(); return; }
@@ -666,6 +694,7 @@
       if (res.ok) {
         show(`Grazie ${nome}, la tua richiesta è stata inviata. Ti ricontatteremo entro due giorni lavorativi.`, 'ok');
         form.reset();
+        toggleAltro();
       } else {
         const data = await res.json().catch(() => ({}));
         const detail = data.errors ? data.errors.map(x => x.message).join(' ') : '';
