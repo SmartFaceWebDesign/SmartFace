@@ -35,6 +35,7 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 
 ## Modulo contatti
 
+- [ ] **Telefono obbligatorio o facoltativo?** – nella versione dell'anteprima portata sul sito il campo Telefono è diventato facoltativo (prima era obbligatorio). Decidere quale tenere.
 - [ ] **Email di destinazione** – verificare su formspree.io (modulo `mdeegvzr` → Settings) l'indirizzo che riceve le richieste.
 
 ## Già fatto (per riferimento)
