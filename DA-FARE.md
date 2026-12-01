@@ -14,7 +14,8 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 
 ## Pubblicazione e dominio
 
-- [ ] **GitHub Pages sul nuovo account** – il repository è passato a `SmartFaceWebDesign/SmartFace`. Verificare in Settings → Pages che sia attivo
+- [x] **GitHub Pages sul nuovo account** – verificato: il sito e i link delle card si aprono correttamente (Safari).
+      Nota originale: – il repository è passato a `SmartFaceWebDesign/SmartFace`. Verificare in Settings → Pages che sia attivo
       ("Deploy from a branch", ramo `main`, cartella `/ (root)`). Nuovo indirizzo: https://smartfacewebdesign.github.io/SmartFace/
 - [ ] **Vecchio indirizzo** `sikert17.github.io/SmartFace/` – dopo lo spostamento di norma non funziona più: aggiornare eventuali link già condivisi (bio Instagram, biglietti, ecc.).
 - [ ] **Dominio personalizzato** (es. `smartface.it`) – da acquistare; poi impostare i DNS (CNAME `www` → `smartfacewebdesign.github.io`, record A per il dominio senza www) e inserirlo in Settings → Pages → Custom domain.
