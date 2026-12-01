@@ -147,6 +147,14 @@
   .about p { max-width: 58ch; }
   .about-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .about-text p { margin: 0; }
+  .hook { display: grid; gap: 8px; padding-block: 20px; border-block: 1px solid var(--line); }
+  .about-text .hook p { margin: 0; }
+  .hook-title {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.15; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance;
+  }
+  .hook p:not(.hook-title) { color: var(--muted); }
+  .hook strong { color: var(--fg); font-weight: 600; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -360,6 +368,10 @@
         <p class="eyebrow">SmartFace · Siti web per attività commerciali</p>
         <h1>Siti web che lavorano <em>per la tua attività.</em></h1>
         <p>SmartFace crea il sito web su misura per te e la tua attività commerciale, integrando tutti gli strumenti necessari per semplificare il tuo lavoro e farti trovare dai potenziali clienti.</p>
+        <div class="hook">
+          <p class="hook-title">Se non ti trovano non esisti!</p>
+          <p>Nell'era digitale <strong>il passaparola non basta più</strong>: le persone cercano prodotti e servizi sul web e, se non sei visibile, non sei nemmeno un'opzione. SmartFace ti permette di creare una <strong>vetrina digitale</strong> per la tua attività, con tutte le funzioni adatte al tuo business, per renderti <strong>visibile, competitivo e semplificare il tuo lavoro.</strong></p>
+        </div>
         <p>Attraverso una consulenza con i nostri developer potrai personalizzare ogni aspetto e funzione del tuo sito, il tuo biglietto da visita nel mondo digitale.</p>
         <div class="actions">
           <a href="#progetti" class="btn">Guarda i progetti</a>
