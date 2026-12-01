@@ -1,0 +1,44 @@
+# SmartFace – cose da sistemare e dati da inserire
+
+Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono fatte.
+
+## Dati da fornire
+
+- [ ] **Numero WhatsApp** – il pulsante "Scrivici su WhatsApp" nella sezione Contattaci è nascosto finché non c'è il numero vero.
+      In `index.html`: sostituire `39XXXXXXXXXX` (prefisso 39, senza + né spazi) e togliere `hidden` da `<div class="wa" hidden>`.
+- [ ] **Partita IVA** – tolta dal footer e dalla Privacy Policy finché non è disponibile; da reinserire quando c'è.
+- [ ] **Logo in alta risoluzione o vettoriale (SVG)** – il logo sul sito è ricavato da un'immagine 1080×1080: va bene per il web, non per stampa o insegne.
+- [ ] **Tempi di realizzazione** – nelle FAQ i tempi sono "indicati nel preventivo"; se volete indicare un intervallo (es. "da 7 a 15 giorni"), fornirlo.
+- [ ] **IVA sui prezzi** – nelle FAQ il sito base "parte da 150,00 €": chiarire se il prezzo è IVA inclusa, esclusa o se non si applica, e scriverlo.
+
+## Pubblicazione e dominio
+
+- [ ] **GitHub Pages sul nuovo account** – il repository è passato a `SmartFaceWebDesign/SmartFace`. Verificare in Settings → Pages che sia attivo
+      ("Deploy from a branch", ramo `main`, cartella `/ (root)`). Nuovo indirizzo: https://smartfacewebdesign.github.io/SmartFace/
+- [ ] **Vecchio indirizzo** `sikert17.github.io/SmartFace/` – dopo lo spostamento di norma non funziona più: aggiornare eventuali link già condivisi (bio Instagram, biglietti, ecc.).
+- [ ] **Dominio personalizzato** (es. `smartface.it`) – da acquistare; poi impostare i DNS (CNAME `www` → `smartfacewebdesign.github.io`, record A per il dominio senza www) e inserirlo in Settings → Pages → Custom domain.
+- [ ] **Nuova sessione Claude** – per lavorare sul sito, aprire le prossime sessioni con il repository `SmartFaceWebDesign/SmartFace` selezionato.
+
+## Progetti nel portfolio
+
+- [ ] **Link delle card** – Studio Cerasa e Aurelio Carollo puntano ad anteprime private su Claude, che i visitatori non possono aprire.
+      Soluzione: pubblicare i repository `studio-cerasa` e `Carollo-Coaching` con GitHub Pages e aggiornare i link delle card
+      (oppure condividere le anteprime con "chiunque abbia il link").
+- [ ] **Etichette delle card** – entrambe dicono "Sito professionale"; valutare etichette più specifiche (es. "Sito per studio professionale", "Sito per coach").
+
+## Privacy e note legali
+
+- [ ] **Caratteri della pagina Privacy** – `privacy.html` carica ancora i caratteri da Google Fonts, mentre la home li ospita sul sito.
+      Allineare `privacy.html` alla home, così nessuna pagina contatta Google.
+- [ ] **Coerenza dell'informativa** – far verificare il testo della Privacy Policy da un consulente (servizi usati: GitHub Pages, Formspree, WhatsApp).
+- [ ] **Accordi con i clienti** – se SmartFace gestisce dati o pagamenti per conto dei clienti, valutare un accordo scritto da "responsabile del trattamento" (GDPR).
+
+## Modulo contatti
+
+- [ ] **Email di destinazione** – verificare su formspree.io (modulo `mdeegvzr` → Settings) l'indirizzo che riceve le richieste.
+
+## Già fatto (per riferimento)
+
+- Modulo collegato a Formspree, con consenso privacy obbligatorio e tendina "Di cosa hai bisogno?" con campo "Spiegaci meglio".
+- Pagina Privacy Policy con i dati del Titolare (Progetto SmartFace, Palermo, smartface.webdesign@gmail.com).
+- Nuovo logo con il profilo del viso, sezioni Come lavoriamo e FAQ, prezzo di partenza del sito base nelle FAQ.
