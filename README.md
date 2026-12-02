@@ -8,12 +8,15 @@ Il sito è una singola pagina statica (`index.html`) scritta in HTML, CSS e Java
 
 Apri `index.html` nel browser.
 
-## Pubblicarlo con GitHub Pages
+## Pubblicazione
 
-1. Nel repository vai su **Settings → Pages**.
-2. In **Build and deployment** scegli **Deploy from a branch**, branch `main`, cartella `/ (root)`.
-3. Dopo un paio di minuti il sito è online su `https://<utente>.github.io/<repository>/`.
+Il sito è pubblicato su **Netlify** (progetto `smartfacewebdesign`), collegato a questo repository:
+
+- ogni push sul ramo `main` viene pubblicato in automatico (15 crediti a pubblicazione sul piano Free);
+- ogni pull request riceve un'anteprima gratuita, utile per controllare le modifiche prima di unirle.
 
 ## Modulo contatti
 
-Il modulo invia le richieste a Formspree; le email arrivano all'indirizzo impostato nel modulo su formspree.io.
+Il modulo usa i **moduli Netlify** (`name="contatti"`, `data-netlify="true"`), con campo nascosto anti-bot (`bot-field`) e filtro antispam di Netlify.
+Le richieste si leggono in Netlify → Forms; la notifica email si imposta in Forms → Submission notifications.
+Il campo `email` del modulo fa sì che premendo "Rispondi" si scriva direttamente a chi ha compilato il modulo.

@@ -488,7 +488,7 @@
       <div class="faq">
         <details>
           <summary>Quanto costa un sito?</summary>
-          <p>Un sito base (vetrina), senza manutenzione, parte da <strong>150,00 €</strong>. Il prezzo sale in base alle funzioni che ti servono, come prenotazioni, pagamenti o vendita online, e all'eventuale manutenzione, che puoi scegliere con un canone mensile o annuale secondo le tue esigenze. Dopo la consulenza gratuita ricevi un preventivo scritto con il costo esatto, senza sorprese.</p>
+          <p>Il prezzo è <strong>su richiesta</strong>: dipende dalle funzioni che ti servono, come prenotazioni, pagamenti o vendita online, e dall'eventuale manutenzione, che puoi scegliere con un canone mensile o annuale secondo le tue esigenze. Dopo la consulenza gratuita ricevi un preventivo scritto con il costo esatto, senza sorprese.</p>
         </details>
         <details>
           <summary>Quanto tempo serve per avere il sito online?</summary>
@@ -531,9 +531,9 @@
         <p class="lead">Rispondiamo di solito entro due giorni lavorativi. Lascia i tuoi dati e raccontaci la tua attività: ti ricontattiamo per fissare una consulenza.</p>
       </div>
 
-      <form id="contact-form" novalidate>
-        <input type="hidden" name="_subject" value="Nuova richiesta di consulenza dal sito SmartFace">
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form id="contact-form" name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="subject" value="Nuova richiesta di consulenza dal sito SmartFace">
+        <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="group">
           <legend>I tuoi dati</legend>
           <div class="grid-3">
@@ -635,8 +635,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Form contatti: invio a Formspree via fetch
-  const FORMSPREE_URL = 'https://formspree.io/f/mdeegvzr';
+  // Form contatti: invio ai moduli Netlify via fetch (le notifiche email si impostano in Netlify → Forms)
   const form = document.getElementById('contact-form');
   const msg = document.getElementById('form-msg');
   const submitBtn = document.getElementById('submit-btn');
@@ -670,15 +669,17 @@
     submitBtn.textContent = 'Invio in corso…';
     show('');
     try {
-      const res = await fetch(FORMSPREE_URL, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
       if (res.ok) {
         show(`Grazie ${nome}, la tua richiesta è stata inviata. Ti ricontatteremo entro due giorni lavorativi.`, 'ok');
         form.reset();
         toggleAltro();
       } else {
-        const data = await res.json().catch(() => ({}));
-        const detail = data.errors ? data.errors.map(x => x.message).join(' ') : '';
-        show(`Non siamo riusciti a inviare la richiesta. ${detail} Riprova tra qualche minuto.`.replace(/\s+/g, ' '), 'err');
+        show('Non siamo riusciti a inviare la richiesta. Riprova tra qualche minuto.', 'err');
       }
     } catch {
       show('Invio non riuscito: controlla la connessione e riprova.', 'err');

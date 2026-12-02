@@ -11,7 +11,7 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 - [ ] **Logo in alta risoluzione o vettoriale (SVG)** – il logo sul sito è ricavato da un'immagine 1080×1080: va bene per il web, non per stampa o insegne.
 - [x] **Tempi di realizzazione** – fatto: nelle FAQ "a partire da 5 giorni lavorativi".
       Nota originale: – nelle FAQ i tempi sono "indicati nel preventivo"; se volete indicare un intervallo (es. "da 7 a 15 giorni"), fornirlo.
-- [ ] **IVA sui prezzi** – nelle FAQ il sito base "parte da 150,00 €": chiarire se il prezzo è IVA inclusa, esclusa o se non si applica, e scriverlo.
+- [x] **Prezzo nelle FAQ** – sostituito con "prezzo su richiesta": il costo si comunica nel preventivo.
 
 ## Pubblicazione e dominio
 
@@ -35,10 +35,17 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 - [x] **Caratteri della pagina Privacy** – fatto: anche privacy.html usa i caratteri ospitati sul sito, nessuna richiesta a Google.
       Nota originale: – `privacy.html` carica ancora i caratteri da Google Fonts, mentre la home li ospita sul sito.
       Allineare `privacy.html` alla home, così nessuna pagina contatta Google.
-- [ ] **Coerenza dell'informativa** – far verificare il testo della Privacy Policy da un consulente (servizi usati: GitHub Pages, Formspree, WhatsApp).
+- [ ] **Coerenza dell'informativa** – far verificare il testo della Privacy Policy da un consulente (servizi usati: Netlify per hosting e modulo, WhatsApp).
 - [ ] **Accordi con i clienti** – se SmartFace gestisce dati o pagamenti per conto dei clienti, valutare un accordo scritto da "responsabile del trattamento" (GDPR).
 
 ## Modulo contatti
+
+- [ ] **Notifica email dei moduli Netlify** – in Netlify → Forms → Submission notifications aggiungere una notifica email verso smartface.webdesign@gmail.com (se l'indirizzo non è del team, confermare dall'email che arriva).
+- [ ] **Prova di invio** – dopo la pubblicazione su `main`, inviare una richiesta di prova con dati realistici (email vera, frase vera) e controllare Gmail, anche Spam e Promozioni.
+- [ ] **Disattivare Formspree** – solo dopo la prova riuscita; prima scaricare le richieste da conservare (archivio di 30 giorni).
+- [ ] **Disattivare GitHub Pages** – Settings → Pages: su GitHub Pages il nuovo modulo non funziona, e due copie del sito si fanno concorrenza su Google.
+- [ ] **Rendere pubblico il sito su Netlify** – oggi è visibile solo dopo il login al team Netlify.
+- [ ] **Conferma automatica a chi scrive** – da attivare quando c'è il dominio (serve un dominio verificato su Resend o Brevo).
 
 - [x] **Telefono obbligatorio** – fatto, il campo è di nuovo obbligatorio.
       Nota originale: – nella versione dell'anteprima portata sul sito il campo Telefono è diventato facoltativo (prima era obbligatorio). Decidere quale tenere.
