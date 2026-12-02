@@ -11,7 +11,7 @@ Elenco raccolto dalla chat di lavoro sul sito. Spunta le voci man mano che sono 
 - [ ] **Logo in alta risoluzione o vettoriale (SVG)** – il logo sul sito è ricavato da un'immagine 1080×1080: va bene per il web, non per stampa o insegne.
 - [x] **Tempi di realizzazione** – fatto: nelle FAQ "a partire da 5 giorni lavorativi".
       Nota originale: – nelle FAQ i tempi sono "indicati nel preventivo"; se volete indicare un intervallo (es. "da 7 a 15 giorni"), fornirlo.
-- [ ] **IVA sui prezzi** – nelle FAQ il sito base "parte da 150,00 €": chiarire se il prezzo è IVA inclusa, esclusa o se non si applica, e scriverlo.
+- [x] **Prezzo nelle FAQ** – sostituito con "prezzo su richiesta": il costo si comunica nel preventivo.
 
 ## Pubblicazione e dominio
 
