@@ -635,7 +635,21 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Form contatti: invio ai moduli Netlify via fetch (le notifiche email si impostano in Netlify → Forms)
+  // Form contatti: sul sito servito da Netlify usa i moduli Netlify (notifiche in Netlify → Forms);
+  // sulla copia servita da GitHub Pages (*.github.io) usa Formspree, perché lì i moduli Netlify non esistono.
+  const FORMSPREE_URL = 'https://formspree.io/f/mdeegvzr';
+  const SU_GITHUB = location.hostname.endsWith('github.io');
+  function inviaModulo(form){
+    const dati = new FormData(form);
+    if (!SU_GITHUB) {
+      return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(dati).toString() });
+    }
+    // Formspree: campo anti-bot e oggetto con i nomi che si aspetta
+    if (dati.get('bot-field')) return Promise.resolve({ ok: true });
+    dati.set('_subject', dati.get('subject') || 'Nuova richiesta di consulenza dal sito SmartFace');
+    ['subject', 'bot-field', 'form-name'].forEach(k => dati.delete(k));
+    return fetch(FORMSPREE_URL, { method: 'POST', body: dati, headers: { Accept: 'application/json' } });
+  }
   const form = document.getElementById('contact-form');
   const msg = document.getElementById('form-msg');
   const submitBtn = document.getElementById('submit-btn');
@@ -669,11 +683,7 @@
     submitBtn.textContent = 'Invio in corso…';
     show('');
     try {
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
-      });
+      const res = await inviaModulo(form);
       if (res.ok) {
         show(`Grazie ${nome}, la tua richiesta è stata inviata. Ti ricontatteremo entro due giorni lavorativi.`, 'ok');
         form.reset();
