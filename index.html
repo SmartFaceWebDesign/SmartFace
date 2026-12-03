@@ -362,7 +362,7 @@
   .about-text > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
   .showcase { animation-delay: calc(var(--stagger) * 3); }
   /* Card e fasi compaiono a cascata quando arrivano sullo schermo (solo con JavaScript attivo) */
-  .js .reveal { opacity: 0; }
+  .js .reveal:not(.in) { opacity: 0; }
   .js .reveal.in { animation: sf-in var(--enter-dur) var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 
   @media (max-width: 860px) {
