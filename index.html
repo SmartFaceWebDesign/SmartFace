@@ -192,6 +192,10 @@
   .win.back { width: 86%; margin-left: auto; opacity: .9; }
   .win.front { position: absolute; left: 0; bottom: 0; width: 86%; }
   @media (hover: hover) and (pointer: fine) { .showcase:hover .win.front { transform: translateY(-4px); } }
+  /* Sezione principale: il sito SmartFace su smartphone */
+  .phone-shot { padding: 0; margin: 0; display: flex; justify-content: center; }
+  .phone-shot img { display: block; width: min(100%, 340px); height: auto; }
+  @media (max-width: 860px) { .phone-shot img { width: min(72%, 300px); } }
   .showcase figcaption { margin-top: 14px; font-size: .88rem; color: var(--muted); }
   .skills { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
@@ -471,16 +475,7 @@
         </div>
       </div>
 
-      <figure class="showcase" aria-label="Anteprima di due siti realizzati da SmartFace">
-        <a class="win back" href="#progetti" tabindex="-1">
-          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Aurelio Carollo · Coach</span></div>
-          <img src="assets/carollo-coaching.jpg" alt="Home page del sito Aurelio Carollo Coaching" width="960" height="600">
-        </a>
-        <a class="win front" href="#progetti" tabindex="-1">
-          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Studio Cerasa · Commercialista</span></div>
-          <img src="assets/studio-cerasa.jpg" alt="Home page del sito Studio Cerasa" width="960" height="600">
-        </a>
-      </figure>
+      <figure class="showcase phone-shot"><img src="assets/smartface-iphone.webp" alt="Il sito SmartFace aperto su uno smartphone" width="1000" height="1894" fetchpriority="high"></figure>
     </div>
   </section>
 
