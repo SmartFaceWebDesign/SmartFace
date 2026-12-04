@@ -467,13 +467,13 @@
   /* ===== Espressivo: fasi in rapida successione ===== */
   @keyframes sf-step { from { opacity: 0; transform: translateY(calc(22px * var(--su, 1))); } }
   .js .step.reveal.in {
-    animation: sf-step 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+    animation: sf-step 480ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 150ms);
   }
   @keyframes sf-linea { from { transform: scaleX(0); } }
   .step { position: relative; }
   .js .step.reveal.in::before {
     content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--fg);
-    transform-origin: left; animation: sf-linea 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+    transform-origin: left; animation: sf-linea 480ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 150ms);
   }
   .js .step.reveal { border-top-color: transparent; }
 
@@ -772,8 +772,10 @@
   // Comparse a cascata: card, fasi e sezione principale ripartono ogni volta che rientrano nello schermo,
   // sia scendendo sia risalendo. Si nascondono solo quando sono uscite del tutto dalla vista.
   document.documentElement.classList.add('js');
-  const gruppi = [...document.querySelectorAll('.cards, .steps')];
+  const gruppi = [...document.querySelectorAll('.cards')];
+  const fasi = [...document.querySelectorAll('.step')];
   gruppi.forEach(g => [...g.children].forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--i', i); }));
+  fasi.forEach(el => el.classList.add('reveal'));
   // finita la comparsa tolgo l'animazione, così il passaggio del mouse resta fluido
   document.addEventListener('animationend', e => {
     const el = e.target;
@@ -795,14 +797,26 @@
       if (el.classList.contains('reveal')) el.classList.add('in');
     });
   }
-  window.sfRiarma = () => { [hero, ...gruppi].forEach(nascondi); requestAnimationFrame(() => requestAnimationFrame(() => {
+  window.sfRiarma = () => { [hero, ...gruppi].forEach(nascondi); fasi.forEach(el => { el.classList.remove('in'); el.classList.add('reveal'); }); requestAnimationFrame(() => requestAnimationFrame(() => {
     [hero, ...gruppi].forEach(g => { const r = g.getBoundingClientRect(); if (r.top < innerHeight * .88 && r.bottom > 0) mostra(g); });
   })); };
   if ('IntersectionObserver' in window) {
     const entra = new IntersectionObserver(v => v.forEach(x => x.isIntersecting && mostra(x.target, x.boundingClientRect.top < (x.rootBounds ? x.rootBounds.top : 0))), { rootMargin: '0px 0px -12% 0px' });
     const esce = new IntersectionObserver(v => v.forEach(x => !x.isIntersecting && nascondi(x.target)), { threshold: 0 });
     [hero, ...gruppi].forEach(g => { entra.observe(g); esce.observe(g); });
-  } else gruppi.forEach(mostra);
+    // Le 6 fasi compaiono una alla volta, man mano che ognuna entra nello schermo (scendendo e risalendo).
+    // Se ne entrano più insieme (una riga intera da computer) partono a 150ms l'una dall'altra, nell'ordine in cui si scorre.
+    const entraFase = new IntersectionObserver(v => {
+      const nuove = v.filter(x => x.isIntersecting && x.target.classList.contains('reveal') && !x.target.classList.contains('in'));
+      if (!nuove.length) return;
+      const dalAlto = nuove[0].boundingClientRect.top < (nuove[0].rootBounds ? nuove[0].rootBounds.top : 0);
+      nuove.sort((a, b) => fasi.indexOf(a.target) - fasi.indexOf(b.target));
+      if (dalAlto) nuove.reverse();
+      nuove.forEach((x, k) => { const el = x.target; el.style.setProperty('--i', k); el.style.setProperty('--su', dalAlto ? -1 : 1); el.classList.add('in'); });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    const esceFase = new IntersectionObserver(v => v.forEach(x => { if (!x.isIntersecting) { x.target.classList.remove('in'); x.target.classList.add('reveal'); } }), { threshold: 0 });
+    fasi.forEach(el => { entraFase.observe(el); esceFase.observe(el); });
+  } else { gruppi.forEach(g => mostra(g)); fasi.forEach(el => el.classList.add('in')); }
 
   // Piatto girevole: un clic (o uno scorrimento laterale col dito) scambia smartphone e portatile.
   // Il percorso è un arco attorno a un asse verticale, calcolato qui e animato con transform e opacity.
