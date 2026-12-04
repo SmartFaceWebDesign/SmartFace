@@ -111,7 +111,7 @@
   @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--fg); } }
   .nav-links a.active { color: var(--fg); background: var(--accent-soft); }
   /* "Contattaci" sempre evidenziato: pulsante bianco */
-  .nav-links a.nav-cta, .nav-links a.nav-cta.active { background: var(--fg); color: var(--bg); margin-left: 6px; }
+  .nav-links a.nav-cta, .nav-links a.nav-cta.active { background: var(--fg); color: var(--bg); }
   @media (hover: hover) and (pointer: fine) { .nav-links a.nav-cta:hover { color: var(--bg); opacity: .88; } }
 
   .menu-btn {
@@ -135,7 +135,7 @@
     }
     .nav.open .nav-links { transform: none; opacity: 1; pointer-events: auto; transition-duration: 220ms; }
     .nav-links a { padding: 14px 12px; border-radius: 8px; font-size: 1.05rem; }
-    .nav-links a.nav-cta { margin: 10px 0 0; text-align: center; border-radius: 999px; }
+    .nav-links a.nav-cta { display: inline-block; margin: 4px 0 0; padding: 10px 16px; border-radius: 999px; }
   }
 
   /* ---------- Sezioni ---------- */
