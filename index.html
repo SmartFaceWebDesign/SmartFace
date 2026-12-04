@@ -771,4 +771,216 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
+
+<!-- ===== Pannello dell'anteprima (non fa parte del sito) ===== -->
+<style>
+  /* Palette alternative */
+  html[data-pal="caldo"] { --accent: #ff7a45; --accent-soft: #2a1a12; }
+  html[data-pal="caldo"] .btn:not(.ghost):not(.wa-btn) { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+  html[data-pal="caldo"] .about h1 em, html[data-pal="caldo"] .step-n { color: var(--accent); }
+  html[data-pal="caldo"] .step { border-top-color: var(--accent); }
+  html[data-pal="carta"] {
+    --bg: #f6f4ef; --surface: #ffffff; --fg: #141414; --muted: #66625a; --line: #e2ddd2;
+    --accent: #141414; --accent-soft: #ece7dc; --logo-grey: #a39d90; color-scheme: light;
+  }
+  html[data-pal="carta"] .logo img { filter: invert(1); }
+  html[data-pal="carta"] .win { box-shadow: 0 30px 60px -24px rgba(40,30,10,.35); }
+
+  /* Font dei titoli */
+  html[data-font="hanken"] { --font-display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
+  html[data-font="serif"]  { --font-display: Georgia, "Times New Roman", serif; }
+  html[data-font="serif"] h1, html[data-font="serif"] h2 { font-weight: 500; letter-spacing: -0.01em; }
+
+  /* Angoli */
+  html[data-radius="netti"] { --radius: 3px; }
+  html[data-radius="netti"] .btn, html[data-radius="netti"] .nav-links a { border-radius: 4px; }
+  html[data-radius="netti"] .win, html[data-radius="netti"] input, html[data-radius="netti"] select,
+  html[data-radius="netti"] textarea, html[data-radius="netti"] .chip, html[data-radius="netti"] .step-tag { border-radius: 3px; }
+
+  /* Livelli di movimento */
+  html[data-motion="spento"] *, html[data-motion="spento"] *::before, html[data-motion="spento"] *::after {
+    animation: none !important; transition: none !important;
+  }
+  html[data-motion="spento"].js .reveal { opacity: 1; }
+  html[data-motion="espressivo"] { --lift-card: -5px; --enter-y: 28px; --enter-dur: 750ms; --stagger: 90ms; }
+  html[data-motion="espressivo"] .btn:active { transform: scale(0.94); }
+  html[data-motion="espressivo"] .section-head h2 { animation: sf-in var(--enter-dur) var(--ease-out) both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+
+
+  /* ===== Espressivo: navigazione ===== */
+  @keyframes sf-nav { from { transform: translateY(-100%); opacity: 0; } }
+  html[data-motion="espressivo"] .nav { animation: sf-nav 600ms var(--ease-out) both; }
+  .nav-pill { display: none; }
+  .nav-progress { display: none; }
+  @media (min-width: 881px) {
+    html[data-motion="espressivo"] .nav-links { position: relative; }
+    html[data-motion="espressivo"] .nav-links a.active { background: transparent; }
+    html[data-motion="espressivo"] .nav-links li { position: relative; z-index: 1; }
+    html[data-motion="espressivo"] .nav-pill {
+      display: block; position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px;
+      background: var(--accent-soft); pointer-events: none; z-index: 0;
+      transition: transform 380ms var(--ease-in-out), width 380ms var(--ease-in-out), opacity 200ms ease;
+    }
+  }
+  html[data-radius="netti"] .nav-pill { border-radius: 4px; }
+  html[data-motion="espressivo"] .nav-progress {
+    display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none;
+  }
+  @keyframes sf-arrivo { from { opacity: .25; transform: translateX(-18px); } }
+  html[data-motion="espressivo"] .section-head .arrivo { animation: sf-arrivo 520ms var(--ease-out) both; }
+  /* menu del telefono: le voci scendono una dopo l'altra */
+  @media (max-width: 880px) {
+    html[data-motion="espressivo"] .nav.open .nav-links li { animation: sf-in 320ms var(--ease-out) both; }
+    html[data-motion="espressivo"] .nav.open .nav-links li:nth-child(2) { animation-delay: 40ms; }
+    html[data-motion="espressivo"] .nav.open .nav-links li:nth-child(3) { animation-delay: 80ms; }
+    html[data-motion="espressivo"] .nav.open .nav-links li:nth-child(4) { animation-delay: 120ms; }
+    html[data-motion="espressivo"] .nav.open .nav-links li:nth-child(5) { animation-delay: 160ms; }
+  }
+
+  /* ===== Espressivo: fasi in rapida successione ===== */
+  @keyframes sf-step { from { opacity: 0; transform: translateY(22px); } }
+  html[data-motion="espressivo"].js .step.reveal.in {
+    animation: sf-step 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+  }
+  @keyframes sf-linea { from { transform: scaleX(0); } }
+  html[data-motion="espressivo"] .step { position: relative; }
+  html[data-motion="espressivo"].js .step.reveal.in::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--fg);
+    transform-origin: left; animation: sf-linea 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+  }
+  html[data-motion="espressivo"].js .step.reveal { border-top-color: transparent; }
+
+  /* ===== Espressivo: card a pop-up ===== */
+  @keyframes sf-pop {
+    0%   { opacity: 0; transform: translateY(28px) scale(.86); }
+    60%  { opacity: 1; transform: translateY(-4px) scale(1.02); }
+    100% { opacity: 1; transform: none; }
+  }
+  html[data-motion="espressivo"].js .card.reveal { transform-origin: 50% 100%; }
+  html[data-motion="espressivo"].js .card.reveal.in {
+    animation: sf-pop 560ms cubic-bezier(.2, .9, .3, 1) both; animation-delay: calc(var(--i, 0) * 170ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="espressivo"] .nav-pill { transition: none; }
+  }
+
+  /* Modifica testi */
+  html[data-edit] main [contenteditable] { outline: 1px dashed color-mix(in srgb, var(--fg) 35%, transparent); outline-offset: 4px; }
+
+  /* Pannello */
+  #pv { position: fixed; right: 16px; bottom: 16px; z-index: 999; width: 290px; max-height: calc(100dvh - 32px); overflow: auto;
+    font: 500 13px/1.4 "Hanken Grotesk", system-ui, sans-serif; color: #f4f4f4;
+    background: rgba(18,18,18,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid #333; border-radius: 14px; box-shadow: 0 20px 50px -10px rgba(0,0,0,.6);
+    transform-origin: bottom right; transition: transform 200ms cubic-bezier(.23,1,.32,1), opacity 200ms cubic-bezier(.23,1,.32,1); }
+  #pv.chiuso { transform: scale(.96); opacity: 0; pointer-events: none; }
+  #pv header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 4px; font-weight: 700; font-size: 13px; }
+  #pv header button { all: unset; cursor: pointer; color: #999; font-size: 18px; line-height: 1; padding: 2px 6px; }
+  #pv .g { padding: 8px 14px; }
+  #pv .g > span { display: block; color: #9a9a9a; font-size: 11.5px; margin-bottom: 6px; }
+  #pv .seg { display: flex; gap: 4px; background: #0b0b0b; border: 1px solid #2c2c2c; border-radius: 9px; padding: 3px; }
+  #pv .seg button { all: unset; flex: 1; text-align: center; padding: 6px 4px; border-radius: 6px; cursor: pointer; color: #bdbdbd; font-size: 12px;
+    transition: background-color .15s ease, color .15s ease, transform 140ms cubic-bezier(.23,1,.32,1); }
+  #pv .seg button:active { transform: scale(.96); }
+  #pv .seg button[aria-pressed="true"] { background: #f4f4f4; color: #0a0a0a; }
+  #pv .seg button small { display: block; font-size: 9.5px; opacity: .7; }
+  #pv .act { display: flex; gap: 6px; padding: 8px 14px 14px; }
+  #pv .act button { all: unset; flex: 1; text-align: center; padding: 8px; border-radius: 8px; border: 1px solid #333; cursor: pointer; font-size: 12px;
+    transition: transform 140ms cubic-bezier(.23,1,.32,1), background-color .15s ease; }
+  #pv .act button:active { transform: scale(.96); }
+  #pv .act button[aria-pressed="true"] { background: #ff7a45; border-color: #ff7a45; color: #0a0a0a; }
+  #pv .hint { padding: 0 14px 12px; color: #8a8a8a; font-size: 11px; }
+  #pv-open { position: fixed; right: 16px; bottom: 16px; z-index: 998; all: unset; position: fixed; right: 16px; bottom: 16px; z-index: 998;
+    background: #f4f4f4; color: #0a0a0a; font: 700 12px system-ui; padding: 10px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  @media (max-width: 520px) { #pv { left: 8px; right: 8px; bottom: 8px; width: auto; } }
+</style>
+
+<button id="pv-open" hidden>Opzioni grafiche</button>
+<aside id="pv" aria-label="Opzioni dell'anteprima">
+  <header>Anteprima SmartFace <button id="pv-x" aria-label="Chiudi pannello">×</button></header>
+  <div class="g"><span>Palette</span><div class="seg" data-k="pal">
+    <button data-v="">Nero<small>attuale</small></button><button data-v="caldo">Nero + accento<small>arancio caldo</small></button><button data-v="carta">Carta<small>chiaro</small></button></div></div>
+  <div class="g"><span>Font dei titoli</span><div class="seg" data-k="font">
+    <button data-v="">Bricolage<small>attuale</small></button><button data-v="hanken">Hanken<small>una famiglia</small></button><button data-v="serif">Serif<small>editoriale</small></button></div></div>
+  <div class="g"><span>Angoli</span><div class="seg" data-k="radius">
+    <button data-v="">Morbidi<small>attuale</small></button><button data-v="netti">Netti<small>più tecnico</small></button></div></div>
+  <div class="g"><span>Movimento</span><div class="seg" data-k="motion">
+    <button data-v="spento">Spento</button><button data-v="">Discreto<small>consigliato</small></button><button data-v="espressivo">Espressivo</button></div></div>
+  <div class="act">
+    <button id="pv-replay">↻ Rivedi animazioni</button>
+    <button id="pv-edit" aria-pressed="false">✎ Modifica testi</button>
+  </div>
+  <p class="hint">Passa il mouse su card, pulsanti e "Visita il sito"; tieni premuto un pulsante per sentire la pressione.</p>
+</aside>
+
+<script>
+(() => {
+  const root = document.documentElement, pv = document.getElementById('pv'), apri = document.getElementById('pv-open');
+  const stato = { pal: '', font: '', radius: '', motion: 'espressivo' };
+  function applica() {
+    for (const [k, v] of Object.entries(stato)) { v ? root.setAttribute('data-' + k, v) : root.removeAttribute('data-' + k); }
+    document.querySelectorAll('#pv .seg').forEach(seg => seg.querySelectorAll('button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.v === stato[seg.dataset.k]))));
+  }
+  document.querySelectorAll('#pv .seg').forEach(seg => seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    stato[seg.dataset.k] = b.dataset.v; applica();
+    if (seg.dataset.k === 'motion') { rivedi(); riarma(); setTimeout(() => spostaPillola(), 50); }
+  }));
+  function rivedi() {
+    const el = [...document.querySelectorAll('.about-text > *, .showcase')];
+    el.forEach(x => { x.style.animation = 'none'; }); void root.offsetWidth; el.forEach(x => { x.style.animation = ''; });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // ---- Espressivo: pillola che scorre tra le voci del menu + barra di avanzamento ----
+  const ul = document.getElementById('nav-links'), navEl = document.getElementById('nav');
+  const pill = document.createElement('span'); pill.className = 'nav-pill'; pill.setAttribute('aria-hidden', 'true'); ul.prepend(pill);
+  const bar = document.createElement('span'); bar.className = 'nav-progress'; bar.setAttribute('aria-hidden', 'true'); navEl.append(bar);
+  const voci = [...ul.querySelectorAll('a')];
+  function spostaPillola(a) {
+    if (!a) a = ul.querySelector('a.active');
+    if (!a) { pill.style.opacity = 0; return; }
+    const r = a.getBoundingClientRect(), u = ul.getBoundingClientRect();
+    pill.style.opacity = 1; pill.style.width = r.width + 'px'; pill.style.transform = `translateX(${r.left - u.left}px)`;
+  }
+  new MutationObserver(() => spostaPillola()).observe(ul, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  voci.forEach(a => { a.addEventListener('mouseenter', () => spostaPillola(a)); });
+  ul.addEventListener('mouseleave', () => spostaPillola());
+  addEventListener('resize', () => spostaPillola());
+  document.fonts && document.fonts.ready.then(() => spostaPillola());
+  function avanzamento() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  }
+  addEventListener('scroll', avanzamento, { passive: true }); avanzamento();
+  // arrivando su una sezione dal menu, il titolo scivola dentro
+  voci.forEach(a => a.addEventListener('click', () => {
+    if (stato.motion !== 'espressivo') return;
+    const h = document.querySelector(a.getAttribute('href') + ' .section-head > div, ' + a.getAttribute('href') + ' .faq-wrap > div');
+    if (!h) return;
+    setTimeout(() => { h.classList.remove('arrivo'); void h.offsetWidth; h.classList.add('arrivo'); }, 380);
+  }));
+
+  const riarma = () => window.sfRiarma && window.sfRiarma();
+  document.getElementById('pv-replay').onclick = () => { rivedi(); riarma(); navEl.style.animation = 'none'; void navEl.offsetWidth; navEl.style.animation = ''; };
+  const ed = document.getElementById('pv-edit');
+  ed.onclick = () => {
+    const on = ed.getAttribute('aria-pressed') !== 'true';
+    ed.setAttribute('aria-pressed', String(on));
+    on ? root.setAttribute('data-edit', '') : root.removeAttribute('data-edit');
+    document.querySelectorAll('main h1, main h2, main h3, main p, main .chip, main .btn, main .step-tag, main summary').forEach(x => {
+      if (on) x.setAttribute('contenteditable', 'plaintext-only'); else x.removeAttribute('contenteditable');
+    });
+  };
+  // nell'anteprima il modulo non invia nulla
+  document.getElementById('contact-form').addEventListener('submit', e => { e.stopImmediatePropagation(); e.preventDefault();
+    const m = document.getElementById('form-msg'); m.textContent = 'Anteprima: il modulo non invia richieste.'; m.className = 'form-msg'; }, true);
+  document.getElementById('pv-x').onclick = () => { pv.classList.add('chiuso'); apri.hidden = false; };
+  apri.onclick = () => { pv.classList.remove('chiuso'); apri.hidden = true; };
+  applica(); spostaPillola();
+})();
+</script>
+
 </body></html>
