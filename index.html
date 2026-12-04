@@ -647,21 +647,34 @@
 </footer>
 
 <script>
-  // Comparsa a cascata di card e fasi, una volta sola
+  // Comparse a cascata: card, fasi e sezione principale ripartono ogni volta che rientrano nello schermo,
+  // sia scendendo sia risalendo. Si nascondono solo quando sono uscite del tutto dalla vista.
   document.documentElement.classList.add('js');
-  const daRivelare = document.querySelectorAll('.card, .step');
-  daRivelare.forEach(el => {
-    el.classList.add('reveal');
-    el.style.setProperty('--i', [...el.parentElement.children].indexOf(el));
-    // finita la comparsa, tolgo l'animazione così il passaggio del mouse resta fluido
-    el.addEventListener('animationend', () => el.classList.remove('reveal', 'in'), { once: true });
+  const gruppi = [...document.querySelectorAll('.cards, .steps')];
+  gruppi.forEach(g => [...g.children].forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--i', i); }));
+  // finita la comparsa tolgo l'animazione, così il passaggio del mouse resta fluido
+  document.addEventListener('animationend', e => {
+    const el = e.target;
+    if (el.classList && el.classList.contains('in') && !e.pseudoElement) el.classList.remove('reveal', 'in');
   });
+  const hero = document.getElementById('chi-siamo');
+  const pezziHero = () => [...hero.querySelectorAll('.about-text > *, .showcase')];
+  function nascondi(g) {
+    if (g === hero) { pezziHero().forEach(x => x.style.animation = 'none'); return; }
+    [...g.children].forEach(el => { el.classList.remove('in'); el.classList.add('reveal'); });
+  }
+  function mostra(g) {
+    if (g === hero) { pezziHero().forEach(x => x.style.animation = ''); return; }
+    [...g.children].forEach(el => { if (el.classList.contains('reveal')) el.classList.add('in'); });
+  }
+  window.sfRiarma = () => { [hero, ...gruppi].forEach(nascondi); requestAnimationFrame(() => requestAnimationFrame(() => {
+    [hero, ...gruppi].forEach(g => { const r = g.getBoundingClientRect(); if (r.top < innerHeight * .88 && r.bottom > 0) mostra(g); });
+  })); };
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(voci => voci.forEach(v => {
-      if (v.isIntersecting) { v.target.classList.add('in'); io.unobserve(v.target); }
-    }), { rootMargin: '0px 0px -10% 0px' });
-    daRivelare.forEach(el => io.observe(el));
-  } else daRivelare.forEach(el => el.classList.add('in'));
+    const entra = new IntersectionObserver(v => v.forEach(x => x.isIntersecting && mostra(x.target)), { rootMargin: '0px 0px -12% 0px' });
+    const esce = new IntersectionObserver(v => v.forEach(x => !x.isIntersecting && nascondi(x.target)), { threshold: 0 });
+    [hero, ...gruppi].forEach(g => { entra.observe(g); esce.observe(g); });
+  } else gruppi.forEach(mostra);
 
   const nav = document.getElementById('nav');
   const menuBtn = document.getElementById('menu-btn');
