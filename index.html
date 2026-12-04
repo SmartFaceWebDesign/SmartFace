@@ -57,7 +57,7 @@
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   /* Ingressi: dissolvenza + piccolo spostamento; con "riduci movimento" resta solo la dissolvenza */
-  @keyframes sf-in { from { opacity: 0; transform: translateY(var(--enter-y)); } }
+  @keyframes sf-in { from { opacity: 0; transform: translateY(calc(var(--enter-y) * var(--su, 1))); } }
   @keyframes sf-fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -209,10 +209,12 @@
     will-change: transform, opacity; backface-visibility: hidden;
     transition: filter 600ms var(--ease-out), opacity 300ms ease, scale 160ms var(--ease-out);
   }
-  .dev-mobile { width: 40cqw; }
-  .dev-desktop { width: 90cqw; }
-  .dev.front { z-index: 2; transform: translate(-50%, -50%) translate(-8cqw, 6cqw); opacity: 1; filter: none; }
-  .dev.back  { z-index: 1; transform: translate(-50%, -50%) translate(26cqw, -18cqw) scale(.74); opacity: .5; filter: blur(1.5px); }
+  /* posizioni (in cqw): --fx/--fy davanti, --bx/--by/--bk dietro, --r ampiezza dell'arco. Le legge anche il JavaScript.
+     Ogni dispositivo, dietro e durante il giro, resta dentro la larghezza disponibile. */
+  .dev-mobile  { width: 40cqw; --fx: -8; --fy: 6; --bx: 26; --by: -18; --bk: .74; --r: 16; }
+  .dev-desktop { width: 90cqw; --fx: -8; --fy: 6; --bx: 16; --by: -18; --bk: .68; --r: 16; }
+  .dev.front { z-index: 2; transform: translate(-50%, -50%) translate(calc(var(--fx) * 1cqw), calc(var(--fy) * 1cqw)); opacity: 1; filter: none; }
+  .dev.back  { z-index: 1; transform: translate(-50%, -50%) translate(calc(var(--bx) * 1cqw), calc(var(--by) * 1cqw)) scale(var(--bk)); opacity: .5; filter: blur(1.5px); }
   @media (hover: hover) and (pointer: fine) {
     .devices:hover .dev.back { opacity: .68; filter: blur(.8px); }
   }
@@ -235,11 +237,11 @@
     padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
     background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     font: 600 .88rem var(--font-body); color: var(--fg);
-    transition: opacity 200ms var(--ease-out), transform 500ms var(--ease-in-out), border-color .15s ease;
+    transition: opacity 200ms var(--ease-out), transform 500ms var(--ease-in-out), border-color .15s ease, left 500ms var(--ease-in-out);
   }
   .dev-label svg { transition: transform var(--swap) var(--ease-in-out); }
   .devices[data-front="desktop"] .dev-label { --ly: calc(33cqw - 46px); }
-  .devices.swapping .dev-label { opacity: 0; transition-duration: 140ms, 500ms, .15s; }
+  .devices.swapping .dev-label { opacity: 0; transition-duration: 140ms, 500ms, .15s, 500ms; }
   .devices.swapping .dev-label svg { transform: rotate(180deg); }
   .devices:active .dev.front { scale: .985; }
   @media (hover: hover) and (pointer: fine) { .devices:hover .dev-label { border-color: var(--muted); } }
@@ -247,9 +249,11 @@
   @media (max-width: 860px) {
     .devices { --swap: 850ms; max-width: 460px; aspect-ratio: 1 / .96; margin-top: 8px; }
     .dev { top: 52%; }
+    .dev-mobile  { width: 38cqw; --fx: -14; --fy: 6; --bx: 28; --by: -16; --bk: .7; --r: 10; }
+    .dev-desktop { width: 84cqw; --fx: 0; --fy: 8; --bx: 9; --by: -15; --bk: .6; --r: 10; }
     .dev.back { filter: none; opacity: .42; }
-    .dev-label { font-size: .84rem; padding: 6px 12px; --ly: calc(18cqw - 40px); }
-    .devices[data-front="desktop"] .dev-label { --ly: calc(28cqw - 40px); }
+    .dev-label { font-size: .84rem; padding: 6px 12px; --ly: calc(20cqw - 40px); left: calc(50% - 14cqw); }
+    .devices[data-front="desktop"] .dev-label { --ly: calc(32cqw - 40px); left: 50%; }
   }
   .showcase figcaption { margin-top: 14px; font-size: .88rem; color: var(--muted); }
   .skills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -461,7 +465,7 @@
   }
 
   /* ===== Espressivo: fasi in rapida successione ===== */
-  @keyframes sf-step { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes sf-step { from { opacity: 0; transform: translateY(calc(22px * var(--su, 1))); } }
   .js .step.reveal.in {
     animation: sf-step 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
   }
@@ -475,8 +479,8 @@
 
   /* ===== Espressivo: card a pop-up ===== */
   @keyframes sf-pop {
-    0%   { opacity: 0; transform: translateY(28px) scale(.86); }
-    60%  { opacity: 1; transform: translateY(-4px) scale(1.02); }
+    0%   { opacity: 0; transform: translateY(calc(28px * var(--su, 1))) scale(.86); }
+    60%  { opacity: 1; transform: translateY(calc(-4px * var(--su, 1))) scale(1.02); }
     100% { opacity: 1; transform: none; }
   }
   .js .card.reveal { transform-origin: 50% 100%; }
@@ -781,15 +785,21 @@
     if (g === hero) { pezziHero().forEach(x => x.style.animation = 'none'); return; }
     [...g.children].forEach(el => { el.classList.remove('in'); el.classList.add('reveal'); });
   }
-  function mostra(g) {
+  // dalAlto: il gruppo rientra dall'alto (si sta risalendo) → ordine inverso, dall'ultimo al primo, e movimento verso il basso
+  function mostra(g, dalAlto = false) {
     if (g === hero) { pezziHero().forEach(x => x.style.animation = ''); return; }
-    [...g.children].forEach(el => { if (el.classList.contains('reveal')) el.classList.add('in'); });
+    const figli = [...g.children], n = figli.length;
+    g.style.setProperty('--su', dalAlto ? -1 : 1);
+    figli.forEach((el, i) => {
+      el.style.setProperty('--i', dalAlto ? n - 1 - i : i);
+      if (el.classList.contains('reveal')) el.classList.add('in');
+    });
   }
   window.sfRiarma = () => { [hero, ...gruppi].forEach(nascondi); requestAnimationFrame(() => requestAnimationFrame(() => {
     [hero, ...gruppi].forEach(g => { const r = g.getBoundingClientRect(); if (r.top < innerHeight * .88 && r.bottom > 0) mostra(g); });
   })); };
   if ('IntersectionObserver' in window) {
-    const entra = new IntersectionObserver(v => v.forEach(x => x.isIntersecting && mostra(x.target)), { rootMargin: '0px 0px -12% 0px' });
+    const entra = new IntersectionObserver(v => v.forEach(x => x.isIntersecting && mostra(x.target, x.boundingClientRect.top < (x.rootBounds ? x.rootBounds.top : 0))), { rootMargin: '0px 0px -12% 0px' });
     const esce = new IntersectionObserver(v => v.forEach(x => !x.isIntersecting && nascondi(x.target)), { threshold: 0 });
     [hero, ...gruppi].forEach(g => { entra.observe(g); esce.observe(g); });
   } else gruppi.forEach(mostra);
@@ -803,13 +813,17 @@
     const ease = 'cubic-bezier(0.77, 0, 0.175, 1)';
     let giroPiatto = 0, occupato = false;
     // posizione sull'arco: a = 0 davanti, a = 180 dietro
-    function posa(gradi) {
+    function posa(gradi, p) {
       const r = gradi * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
-      const x = 9 - 17 * c - 22 * s, y = -6 + 12 * c, k = .74 + .26 * (1 + c) / 2;
+      const x = (p.fx + p.bx) / 2 - (p.bx - p.fx) / 2 * c - p.r * s;
+      const y = (p.fy + p.by) / 2 - (p.by - p.fy) / 2 * c;
+      const k = p.bk + (1 - p.bk) * (1 + c) / 2;
       return { transform: `translate(-50%, -50%) translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw) scale(${k.toFixed(3)}) rotateY(${(s * 30).toFixed(1)}deg)`,
                opacity: +(.5 + .25 * (1 + c)).toFixed(3) };
     }
-    function arco(da, a) { const f = []; for (let i = 0; i <= 18; i++) f.push(posa(da + (a - da) * i / 18)); return f; }
+    function parametri(el) { const cs = getComputedStyle(el), v = k => parseFloat(cs.getPropertyValue(k));
+      return { fx: v('--fx'), fy: v('--fy'), bx: v('--bx'), by: v('--by'), bk: v('--bk'), r: v('--r') }; }
+    function arco(el, da, a) { const p = parametri(el), f = []; for (let i = 0; i <= 18; i++) f.push(posa(da + (a - da) * i / 18, p)); return f; }
     function scambia(verso = 1) {
       if (occupato) return; occupato = true;
       const davanti = box.dataset.front === 'mobile' ? mob : desk, dietro = davanti === mob ? desk : mob;
@@ -818,8 +832,8 @@
       const nuovo = dietro === mob ? 'mobile' : 'desktop';
       box.classList.add('swapping');
       if (durata) {
-        davanti.animate(arco(0, 180 * verso), { duration: durata, easing: ease });
-        dietro.animate(arco(180, 180 + 180 * verso), { duration: durata, easing: ease });
+        davanti.animate(arco(davanti, 0, 180 * verso), { duration: durata, easing: ease });
+        dietro.animate(arco(dietro, 180, 180 + 180 * verso), { duration: durata, easing: ease });
         disco.animate([{ transform: `rotate(${giroPiatto}deg)` }, { transform: `rotate(${giroPiatto + 180 * verso}deg)` }], { duration: durata, easing: ease, fill: 'forwards' });
         giroPiatto += 180 * verso;
       }
