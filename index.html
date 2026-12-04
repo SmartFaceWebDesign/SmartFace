@@ -467,13 +467,13 @@
   /* ===== Espressivo: fasi in rapida successione ===== */
   @keyframes sf-step { from { opacity: 0; transform: translateY(calc(22px * var(--su, 1))); } }
   .js .step.reveal.in {
-    animation: sf-step 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+    animation: sf-step 480ms var(--ease-out) both; animation-delay: calc(180ms + var(--i, 0) * 200ms);
   }
   @keyframes sf-linea { from { transform: scaleX(0); } }
   .step { position: relative; }
   .js .step.reveal.in::before {
     content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--fg);
-    transform-origin: left; animation: sf-linea 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+    transform-origin: left; animation: sf-linea 480ms var(--ease-out) both; animation-delay: calc(180ms + var(--i, 0) * 200ms);
   }
   .js .step.reveal { border-top-color: transparent; }
 
