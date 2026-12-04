@@ -43,10 +43,10 @@
     /* Movimento (Emil Kowalski): curve decise, durate brevi */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --lift-card: -2px;      /* quanto si alza una card al passaggio */
-    --enter-y: 12px;        /* spostamento dell'ingresso */
-    --enter-dur: 500ms;     /* durata dell'ingresso */
-    --stagger: 60ms;        /* ritardo tra un elemento e il successivo */
+    --lift-card: -5px;      /* quanto si alza una card al passaggio */
+    --enter-y: 28px;        /* spostamento dell'ingresso */
+    --enter-dur: 750ms;     /* durata dell'ingresso */
+    --stagger: 90ms;        /* ritardo tra un elemento e il successivo */
   }
 
   /* ---------- Logo SmartFace (immagine con sfondo trasparente) ---------- */
@@ -365,6 +365,69 @@
   .js .reveal:not(.in) { opacity: 0; }
   .js .reveal.in { animation: sf-in var(--enter-dur) var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 
+  /* ---------- Movimento espressivo ---------- */
+  
+  .btn:active { transform: scale(0.94); }
+  .section-head h2 { animation: sf-in var(--enter-dur) var(--ease-out) both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+
+
+  /* ===== Espressivo: navigazione ===== */
+  @keyframes sf-nav { from { transform: translateY(-100%); opacity: 0; } }
+  .nav { animation: sf-nav 600ms var(--ease-out) both; }
+  .nav-pill { display: none; }
+  .nav-progress { display: none; }
+  @media (min-width: 881px) {
+    .nav-links { position: relative; }
+    .nav-links a.active { background: transparent; }
+    .nav-links li { position: relative; z-index: 1; }
+    .nav-pill {
+      display: block; position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px;
+      background: var(--accent-soft); pointer-events: none; z-index: 0;
+      transition: transform 380ms var(--ease-in-out), width 380ms var(--ease-in-out), opacity 200ms ease;
+    }
+  }
+    .nav-progress {
+    display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none;
+  }
+  @keyframes sf-arrivo { from { opacity: .25; transform: translateX(-18px); } }
+  .section-head .arrivo { animation: sf-arrivo 520ms var(--ease-out) both; }
+  /* menu del telefono: le voci scendono una dopo l'altra */
+  @media (max-width: 880px) {
+    .nav.open .nav-links li { animation: sf-in 320ms var(--ease-out) both; }
+    .nav.open .nav-links li:nth-child(2) { animation-delay: 40ms; }
+    .nav.open .nav-links li:nth-child(3) { animation-delay: 80ms; }
+    .nav.open .nav-links li:nth-child(4) { animation-delay: 120ms; }
+    .nav.open .nav-links li:nth-child(5) { animation-delay: 160ms; }
+  }
+
+  /* ===== Espressivo: fasi in rapida successione ===== */
+  @keyframes sf-step { from { opacity: 0; transform: translateY(22px); } }
+  .js .step.reveal.in {
+    animation: sf-step 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+  }
+  @keyframes sf-linea { from { transform: scaleX(0); } }
+  .step { position: relative; }
+  .js .step.reveal.in::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--fg);
+    transform-origin: left; animation: sf-linea 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 200ms);
+  }
+  .js .step.reveal { border-top-color: transparent; }
+
+  /* ===== Espressivo: card a pop-up ===== */
+  @keyframes sf-pop {
+    0%   { opacity: 0; transform: translateY(28px) scale(.86); }
+    60%  { opacity: 1; transform: translateY(-4px) scale(1.02); }
+    100% { opacity: 1; transform: none; }
+  }
+  .js .card.reveal { transform-origin: 50% 100%; }
+  .js .card.reveal.in {
+    animation: sf-pop 560ms cubic-bezier(.2, .9, .3, 1) both; animation-delay: calc(var(--i, 0) * 170ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-pill { transition: none; }
+  }
+
   @media (max-width: 860px) {
     .about-grid { grid-template-columns: minmax(0, 1fr); }
   }
@@ -677,6 +740,37 @@
   } else gruppi.forEach(mostra);
 
   const nav = document.getElementById('nav');
+  (() => {
+  // ---- Espressivo: pillola che scorre tra le voci del menu + barra di avanzamento ----
+  const ul = document.getElementById('nav-links'), navEl = document.getElementById('nav');
+  const pill = document.createElement('span'); pill.className = 'nav-pill'; pill.setAttribute('aria-hidden', 'true'); ul.prepend(pill);
+  const bar = document.createElement('span'); bar.className = 'nav-progress'; bar.setAttribute('aria-hidden', 'true'); navEl.append(bar);
+  const voci = [...ul.querySelectorAll('a')];
+  function spostaPillola(a) {
+    if (!a) a = ul.querySelector('a.active');
+    if (!a) { pill.style.opacity = 0; return; }
+    const r = a.getBoundingClientRect(), u = ul.getBoundingClientRect();
+    pill.style.opacity = 1; pill.style.width = r.width + 'px'; pill.style.transform = `translateX(${r.left - u.left}px)`;
+  }
+  new MutationObserver(() => spostaPillola()).observe(ul, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  voci.forEach(a => { a.addEventListener('mouseenter', () => spostaPillola(a)); });
+  ul.addEventListener('mouseleave', () => spostaPillola());
+  addEventListener('resize', () => spostaPillola());
+  document.fonts && document.fonts.ready.then(() => spostaPillola());
+  function avanzamento() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  }
+  addEventListener('scroll', avanzamento, { passive: true }); avanzamento();
+  // arrivando su una sezione dal menu, il titolo scivola dentro
+  voci.forEach(a => a.addEventListener('click', () => {
+        const h = document.querySelector(a.getAttribute('href') + ' .section-head > div, ' + a.getAttribute('href') + ' .faq-wrap > div');
+    if (!h) return;
+    setTimeout(() => { h.classList.remove('arrivo'); void h.offsetWidth; h.classList.add('arrivo'); }, 380);
+  }));
+
+    spostaPillola();
+  })();
   const menuBtn = document.getElementById('menu-btn');
   const links = document.querySelectorAll('.nav-links a');
 
