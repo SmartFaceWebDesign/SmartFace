@@ -110,6 +110,9 @@
   }
   @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--fg); } }
   .nav-links a.active { color: var(--fg); background: var(--accent-soft); }
+  /* "Contattaci" sempre evidenziato: pulsante bianco */
+  .nav-links a.nav-cta, .nav-links a.nav-cta.active { background: var(--fg); color: var(--bg); margin-left: 6px; }
+  @media (hover: hover) and (pointer: fine) { .nav-links a.nav-cta:hover { color: var(--bg); opacity: .88; } }
 
   .menu-btn {
     display: none; width: 44px; height: 44px; border: 1px solid var(--line);
@@ -132,6 +135,7 @@
     }
     .nav.open .nav-links { transform: none; opacity: 1; pointer-events: auto; transition-duration: 220ms; }
     .nav-links a { padding: 14px 12px; border-radius: 8px; font-size: 1.05rem; }
+    .nav-links a.nav-cta { margin: 10px 0 0; text-align: center; border-radius: 999px; }
   }
 
   /* ---------- Sezioni ---------- */
@@ -149,7 +153,7 @@
   /* ---------- Chi siamo ---------- */
   .about { padding-block: clamp(40px, 6vw, 80px); }
   .about-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
     gap: clamp(32px, 6vw, 64px); align-items: center;
   }
   .about h1 {
@@ -159,7 +163,7 @@
   .about p { max-width: 58ch; }
   .about-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .about-text p { margin: 0; }
-  .slogan { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.25; }
+  .slogan { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem, 4.8vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
   .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .hero-note { margin: 0; font-size: .92rem; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
@@ -198,7 +202,7 @@
   .about { overflow-x: clip; }
   .devices {
     --swap: 1050ms;
-    position: relative; display: block; width: 100%; max-width: 540px; margin-inline: auto; aspect-ratio: 1 / 1.02;
+    position: relative; display: block; width: 100%; max-width: 620px; margin-inline: auto; aspect-ratio: 1 / 1.02;
     padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: inherit;
     container-type: inline-size; -webkit-tap-highlight-color: transparent; touch-action: pan-y;
     -webkit-user-select: none; user-select: none;
@@ -211,8 +215,8 @@
   }
   /* posizioni (in cqw): --fx/--fy davanti, --bx/--by/--bk dietro, --r ampiezza dell'arco. Le legge anche il JavaScript.
      Ogni dispositivo, dietro e durante il giro, resta dentro la larghezza disponibile. */
-  .dev-mobile  { width: 40cqw; --fx: -8; --fy: 6; --bx: 26; --by: -18; --bk: .74; --r: 16; }
-  .dev-desktop { width: 90cqw; --fx: -8; --fy: 6; --bx: 16; --by: -18; --bk: .68; --r: 16; }
+  .dev-mobile  { width: 44cqw; --fx: -8; --fy: 6; --bx: 27; --by: -18; --bk: .72; --r: 15; }
+  .dev-desktop { width: 96cqw; --fx: -4; --fy: 6; --bx: 15; --by: -18; --bk: .66; --r: 14; }
   .dev.front { z-index: 2; transform: translate(-50%, -50%) translate(calc(var(--fx) * 1cqw), calc(var(--fy) * 1cqw)); opacity: 1; filter: none; }
   .dev.back  { z-index: 1; transform: translate(-50%, -50%) translate(calc(var(--bx) * 1cqw), calc(var(--by) * 1cqw)) scale(var(--bk)); opacity: .5; filter: blur(1.5px); }
   @media (hover: hover) and (pointer: fine) {
@@ -231,7 +235,7 @@
   }
   .dev-label {
     position: absolute; left: calc(50% - 8cqw); top: 0; z-index: 3;
-    --ly: calc(23cqw - 46px);
+    --ly: calc(19cqw - 46px);
     transform: translate(-50%, var(--ly));
     display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
     padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
@@ -240,7 +244,7 @@
     transition: opacity 200ms var(--ease-out), transform 500ms var(--ease-in-out), border-color .15s ease, left 500ms var(--ease-in-out);
   }
   .dev-label svg { transition: transform var(--swap) var(--ease-in-out); }
-  .devices[data-front="desktop"] .dev-label { --ly: calc(33cqw - 46px); }
+  .devices[data-front="desktop"] .dev-label { --ly: calc(31cqw - 46px); left: calc(50% - 4cqw); }
   .devices.swapping .dev-label { opacity: 0; transition-duration: 140ms, 500ms, .15s, 500ms; }
   .devices.swapping .dev-label svg { transform: rotate(180deg); }
   .devices:active .dev.front { scale: .985; }
@@ -308,6 +312,23 @@
   }
   @media (hover: hover) and (pointer: fine) { .card-link:hover::after { transform: scaleX(1); } }
   .card-link:focus-visible::after { transform: scaleX(1); }
+
+
+  /* Card "in lavorazione" */
+  .card-wip { border-style: dashed; background: transparent; }
+  .thumb-wip { display: grid; place-items: center; overflow: hidden;
+    background: repeating-linear-gradient(135deg, var(--accent-soft) 0 14px, transparent 14px 28px); }
+  .wip-win { width: 62%; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow: hidden; opacity: .9; }
+  .wip-win .win-bar { padding: 7px 9px; }
+  .wip-win .win-bar i { width: 7px; height: 7px; }
+  .wip-lines { padding: 12px; display: grid; gap: 7px; }
+  .wip-lines b { display: block; height: 7px; border-radius: 4px; background: var(--line); }
+  .wip-lines b:nth-child(1) { width: 70%; height: 10px; } .wip-lines b:nth-child(2) { width: 90%; } .wip-lines b:nth-child(3) { width: 55%; }
+  .wip-lines span { display: block; width: 34%; height: 14px; margin-top: 4px; border-radius: 999px; background: var(--muted); opacity: .5; }
+  .wip-badge { position: absolute; left: 14px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: .8rem; font-weight: 600; }
+  .wip-dot { width: 7px; height: 7px; border-radius: 50%; background: #f5b544; animation: sf-pulsa 1.6s ease-in-out infinite; }
+  @keyframes sf-pulsa { 50% { opacity: .3; } }
 
   /* ---------- Come lavoriamo ---------- */
   .steps {
@@ -393,7 +414,8 @@
   input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   textarea { min-height: 140px; resize: vertical; }
-  .form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px 20px; }
+  .form-foot .btn { order: -1; }
   .form-msg { margin: 0; font-size: .92rem; color: var(--muted); }
   .form-msg.ok { color: #5fd08a; font-weight: 500; }
   .form-msg.err { color: #f2a7a0; }
@@ -410,6 +432,19 @@
   .wa strong { color: var(--fg); font-weight: 600; }
   .wa-btn { background: #25d366; border-color: #25d366; color: #0a0a0a; }
   .wa-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+
+  /* ---------- Pulsante "Contattaci" fisso in basso ----------
+     Compare quando il pulsante della prima schermata esce dalla vista e sparisce quando arriva il modulo contatti. */
+  .float-cta {
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    box-shadow: 0 10px 30px -6px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);
+    transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+  }
+  .float-cta.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .float-cta:active { transform: translate(-50%, 0) scale(.97); }
+  @media (max-width: 520px) { .float-cta { flex: none; } }
 
   footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9rem; }
   .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -493,6 +528,15 @@
 
   @media (max-width: 860px) {
     .about-grid { grid-template-columns: minmax(0, 1fr); }
+    /* telefono: titolo, pulsanti e subito i dispositivi nella prima schermata; il paragrafo segue sotto */
+    .about-grid { gap: 20px; }
+    .about-text { display: contents; }
+    .about-text > .eyebrow { order: 1; margin: 0; }
+    .about-text > h1 { order: 2; }
+    .about-text > .actions { order: 3; margin-top: 4px; }
+    .about-grid > .showcase { order: 4; margin-top: -4px; }
+    .about-text > p:not(.eyebrow):not(.slogan) { order: 5; }
+    .about-text > .slogan { order: 6; }
   }
   @media (max-width: 520px) {
     .btn { flex: 1 1 auto; justify-content: center; }
@@ -510,7 +554,7 @@
       <li><a href="#progetti">I nostri progetti</a></li>
       <li><a href="#metodo">Come lavoriamo</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#contatti">Contattaci</a></li>
+      <li><a href="#contatti" class="nav-cta">Contattaci</a></li>
     </ul>
   </div>
 </header>
@@ -527,10 +571,6 @@
         <div class="actions">
           <a href="#contatti" class="btn big">Prenota una consulenza gratuita</a>
           <a href="#progetti" class="btn ghost big">Guarda i progetti</a>
-        </div>
-        <div class="hero-chips" aria-label="Cosa possiamo collegare al tuo sito">
-          <span class="chip">Prenotazioni</span><span class="chip">Calendari</span><span class="chip">E-commerce</span>
-          <span class="chip">Pagamenti</span><span class="chip">Gestionali</span>
         </div>
       </div>
 
@@ -556,26 +596,40 @@
 
       <div class="cards" id="cards">
         <article class="card" data-cat="web">
-          <a class="thumb thumb-img" href="https://bit.ly/4jJwTA2" target="_blank" rel="noopener" tabindex="-1"><img src="assets/studio-cerasa.jpg" alt="Home page del sito Studio Cerasa" width="960" height="600" loading="lazy"></a>
+          <a class="thumb thumb-img" href="https://smartfacewebdesign.github.io/studio-cerasa/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/studio-cerasa.jpg" alt="Home page del sito Studio Cerasa" width="960" height="600" loading="lazy"></a>
           <div class="card-body">
             <div class="card-meta"><span>Sito professionale</span><span>2026</span></div>
             <h3>Studio Cerasa · Commercialista</h3>
             <p>Sito per uno studio di commercialisti con elenco dei servizi, scadenzario fiscale che si aggiorna da solo e richiesta del primo colloquio.</p>
             <div class="card-foot"><span class="chip">Scadenzario</span><span class="chip">Appuntamenti</span><span class="chip">Responsive</span></div>
-            <a href="https://bit.ly/4jJwTA2" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="https://smartfacewebdesign.github.io/studio-cerasa/" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
 
         <article class="card" data-cat="web">
-          <a class="thumb thumb-img" href="https://bit.ly/4jM0F7d" target="_blank" rel="noopener" tabindex="-1"><img src="assets/carollo-coaching.jpg" alt="Home page del sito Aurelio Carollo Coaching" width="960" height="600" loading="lazy"></a>
+          <a class="thumb thumb-img" href="https://smartfacewebdesign.github.io/Carollo-Coaching/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/carollo-coaching.jpg" alt="Home page del sito Aurelio Carollo Coaching" width="960" height="600" loading="lazy"></a>
           <div class="card-body">
             <div class="card-meta"><span>Sito professionale</span><span>2026</span></div>
             <h3>Aurelio Carollo · Coach</h3>
             <p>Sito per un life e business coach con la Ruota della vita interattiva, risultati dei percorsi, testimonianze e prenotazione della sessione conoscitiva.</p>
             <div class="card-foot"><span class="chip">Strumento interattivo</span><span class="chip">Prenotazioni</span><span class="chip">FAQ</span></div>
-            <a href="https://bit.ly/4jM0F7d" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="https://smartfacewebdesign.github.io/Carollo-Coaching/" class="card-link" target="_blank" rel="noopener">Visita il sito <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
+
+        <article class="card card-wip" aria-label="Prossimo progetto in lavorazione">
+          <div class="thumb thumb-wip" aria-hidden="true">
+            <div class="wip-win"><div class="win-bar"><i></i><i></i><i></i></div>
+              <div class="wip-lines"><b></b><b></b><b></b><span></span></div></div>
+            <span class="wip-badge"><span class="wip-dot"></span>In lavorazione</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Prossimamente</span><span>2026</span></div>
+            <h3>Il prossimo sito</h3>
+            <p>Stiamo già lavorando al prossimo progetto: tra poco lo trovi qui, insieme agli altri.</p>
+          </div>
+        </article>
+
 
       </div>
     </div>
@@ -658,15 +712,15 @@
         </details>
         <details>
           <summary>Il sito sarà mio?</summary>
-          <p>Sì. Il dominio, il codice del sito e gli account dei servizi collegati sono intestati a te. Alla consegna ricevi tutti gli accessi e puoi decidere liberamente chi lo gestirà in futuro.</p>
+          <p>Sì. Il dominio, il codice del sito e gli account dei servizi collegati sono <strong>intestati a te</strong>. Alla consegna ricevi <strong>tutti gli accessi</strong> e puoi decidere liberamente chi lo gestirà in futuro.</p>
         </details>
         <details>
           <summary>Quali strumenti potete collegare al sito?</summary>
-          <p>Calendari e sistemi di prenotazione, gestionali, pagamenti online con carta, PayPal e altri circuiti, moduli di contatto, newsletter e i tuoi profili social. In consulenza verifichiamo insieme gli strumenti che usi già.</p>
+          <p><strong>Calendari e sistemi di prenotazione</strong>, <strong>gestionali</strong>, <strong>pagamenti online</strong> con carta, PayPal e altri circuiti, moduli di contatto, newsletter e i tuoi profili social. In consulenza verifichiamo insieme gli strumenti che usi già.</p>
         </details>
         <details>
           <summary>Il sito funziona bene anche da telefono?</summary>
-          <p>Sì. Ogni sito è progettato prima di tutto per lo smartphone, da cui arriva la maggior parte delle visite, e lo proviamo su computer, tablet e telefono prima della consegna.</p>
+          <p>Sì. Ogni sito è progettato prima di tutto per lo <strong>smartphone</strong>, da cui arriva la maggior parte delle visite, e lo proviamo su <strong>computer</strong>, <strong>tablet</strong> e <strong>telefono</strong> prima della consegna.</p>
         </details>
         <details>
           <summary>Devo preparare io testi e foto?</summary>
@@ -674,11 +728,11 @@
         </details>
         <details>
           <summary>Posso modificare il sito dopo la consegna?</summary>
-          <p>Sì. Puoi chiederci modifiche quando ti servono oppure attivare la manutenzione continuativa. Il sito resta tuo anche se in futuro decidi di affidarlo a qualcun altro.</p>
+          <p><strong>Sì.</strong> Puoi chiederci modifiche quando ti servono oppure attivare la <strong>manutenzione continuativa</strong>. Il sito <strong>resta tuo</strong> anche se in futuro decidi di affidarlo a qualcun altro.</p>
         </details>
         <details>
           <summary>I miei clienti mi troveranno su Google?</summary>
-          <p>Costruiamo il sito con una struttura ordinata e veloce, con titoli e descrizioni curati per i motori di ricerca, e ti aiutiamo a collegarlo alla scheda Google della tua attività.</p>
+          <p>Costruiamo il sito con una <strong>struttura ordinata e veloce</strong>, con titoli e descrizioni curati per i motori di ricerca, e <strong>ti aiutiamo a collegarlo alla scheda Google</strong> della tua attività.</p>
         </details>
       </div>
     </div>
@@ -757,6 +811,8 @@
     </div>
   </section>
 </main>
+
+<a href="#contatti" class="btn float-cta" id="float-cta" aria-hidden="true" tabindex="-1">Contattaci</a>
 
 <footer>
   <div class="wrap foot-inner">
@@ -921,6 +977,26 @@
     nav.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
   }));
+
+
+  // Pulsante "Contattaci" fisso: visibile solo tra il pulsante della prima schermata e il modulo contatti, in entrambe le direzioni
+  (() => {
+    const cta = document.getElementById('float-cta'), primo = document.querySelector('#chi-siamo .actions'), contatti = document.getElementById('contatti');
+    if (!cta || !primo || !contatti || !('IntersectionObserver' in window)) return;
+    let primoVisibile = true, contattiVisibili = false;
+    const aggiorna = () => {
+      const on = !primoVisibile && !contattiVisibili;
+      cta.classList.toggle('on', on);
+      cta.setAttribute('aria-hidden', String(!on)); cta.tabIndex = on ? 0 : -1;
+    };
+    new IntersectionObserver(([x]) => { primoVisibile = x.isIntersecting; aggiorna(); }).observe(primo);
+    new IntersectionObserver(([x]) => { contattiVisibili = x.isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -15% 0px' }).observe(contatti);
+  })();
+
+  // Il menu aperto si chiude toccando un punto qualsiasi fuori dalla tendina (o con Esc)
+  function chiudiMenu() { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Apri il menu'); }
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('#nav-links') && !e.target.closest('#menu-btn')) chiudiMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { chiudiMenu(); menuBtn.focus(); } });
 
   // Bordo della nav allo scroll + link attivo
   const sections = [...document.querySelectorAll('main section')];
